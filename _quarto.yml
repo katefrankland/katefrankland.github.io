@@ -12,7 +12,7 @@ website:
         menu:
       - href: projects.qmd
         text: Projects
-      - href: Blog.qmd
+      - href: blog.qmd
         text: Blog
       - href: resume.qmd
         text: Resume
