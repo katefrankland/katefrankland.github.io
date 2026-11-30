@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -37,12 +40,11 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-305ce919efba73fdf2ec103925869ca1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8cf93c9ab2a2e11673e6e214f13a05bd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -99,32 +101,13 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-about-me" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">about me</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-about-me">    
-        <li>
-    <a class="dropdown-item" href="./pets.html">
- <span class="dropdown-text">Pets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./baking.html">
- <span class="dropdown-text">Baking</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./whats_next.html">
- <span class="dropdown-text">What’s Next?</span></a>
-  </li>  
-    </ul>
-  </li>
   <li class="nav-item">
     <a class="nav-link" href="./projects.html"> 
 <span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./Hobbies.html" aria-current="page"> 
-<span class="menu-text">Hobbies</span></a>
+    <a class="nav-link" href="./blog.html"> 
+<span class="menu-text">Blog</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./resume.html"> 
@@ -144,26 +127,23 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-   
   <ul>
   <li><a href="#running-and-hiking" id="toc-running-and-hiking" class="nav-link active" data-scroll-target="#running-and-hiking">Running and Hiking</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
-
-
-
+<div class="quarto-about-jolla column-page-left">
+ <header id="title-block-header" class="quarto-title-block"></header><main class="content column-page-left" id="quarto-document-content">
 
 <section id="running-and-hiking" class="level2">
-<h2 class="anchored" data-anchor-id="running-and-hiking">Running and Hiking</h2>
+<h2 data-anchor-id="running-and-hiking">Running and Hiking</h2>
 <div class="quarto-layout-panel" data-layout="[[1, 1, 1]]">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/gaviota_wind_cavesJPG.JPG" class="lightbox" data-gallery="hiking" data-glightbox="description: .lightbox-desc-1;title:Gaviota Wind Caves;" title="Gaviota Wind Caves"><img src="media/gaviota_wind_cavesJPG.JPG" class="img-fluid figure-img" width="200" alt="Gaviota Wind Caves"></a></p>
+<p><a href="media/gaviota_wind_cavesJPG.JPG" class="lightbox" data-glightbox="description: .lightbox-desc-1;title:Gaviota Wind Caves;" data-gallery="hiking" title="Gaviota Wind Caves"><img src="media/gaviota_wind_cavesJPG.JPG" class="img-fluid figure-img" width="200" alt="Gaviota Wind Caves"></a></p>
 <figcaption>Gaviota Wind Caves</figcaption>
 </figure>
 </div>
@@ -171,7 +151,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/wind_caves.JPG" class="lightbox" data-gallery="hiking" data-glightbox="description: .lightbox-desc-2;title:Gaviota Wind Caves;" title="Gaviota Wind Caves"><img src="media/wind_caves.JPG" class="img-fluid figure-img" width="200" alt="Gaviota Wind Caves"></a></p>
+<p><a href="media/wind_caves.JPG" class="lightbox" data-glightbox="description: .lightbox-desc-2;title:Gaviota Wind Caves;" data-gallery="hiking" title="Gaviota Wind Caves"><img src="media/wind_caves.JPG" class="img-fluid figure-img" width="200" alt="Gaviota Wind Caves"></a></p>
 <figcaption>Gaviota Wind Caves</figcaption>
 </figure>
 </div>
@@ -179,7 +159,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/pond_trailJPG.JPG" class="lightbox" data-gallery="hiking" data-glightbox="description: .lightbox-desc-3;title:North Campus Open Space Pond Trail;" title="North Campus Open Space Pond Trail"><img src="media/pond_trailJPG.JPG" class="img-fluid figure-img" width="200" alt="North Campus Open Space Pond Trail"></a></p>
+<p><a href="media/pond_trailJPG.JPG" class="lightbox" data-glightbox="description: .lightbox-desc-3;title:North Campus Open Space Pond Trail;" data-gallery="hiking" title="North Campus Open Space Pond Trail"><img src="media/pond_trailJPG.JPG" class="img-fluid figure-img" width="200" alt="North Campus Open Space Pond Trail"></a></p>
 <figcaption>North Campus Open Space Pond Trail</figcaption>
 </figure>
 </div>
@@ -189,7 +169,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/cold_springs_loop.jpg" class="lightbox" data-gallery="hiking" data-glightbox="description: .lightbox-desc-4;title:Cold Springs Loop;" title="Cold Springs Loop"><img src="media/cold_springs_loop.jpg" class="img-fluid figure-img" width="200" alt="Cold Springs Loop"></a></p>
+<p><a href="media/cold_springs_loop.jpg" class="lightbox" data-glightbox="description: .lightbox-desc-4;title:Cold Springs Loop;" data-gallery="hiking" title="Cold Springs Loop"><img src="media/cold_springs_loop.jpg" class="img-fluid figure-img" width="200" alt="Cold Springs Loop"></a></p>
 <figcaption>Cold Springs Loop</figcaption>
 </figure>
 </div>
@@ -197,7 +177,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/running.jpg" class="lightbox" data-gallery="hiking" data-glightbox="description: .lightbox-desc-5;title:Running Buddies;" title="Running Buddies"><img src="media/running.jpg" class="img-fluid figure-img" width="200" alt="Running Buddies"></a></p>
+<p><a href="media/running.jpg" class="lightbox" data-glightbox="description: .lightbox-desc-5;title:Running Buddies;" data-gallery="hiking" title="Running Buddies"><img src="media/running.jpg" class="img-fluid figure-img" width="200" alt="Running Buddies"></a></p>
 <figcaption>Running Buddies</figcaption>
 </figure>
 </div>
@@ -205,7 +185,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/devereux.JPG" class="lightbox" data-gallery="hiking" data-glightbox="description: .lightbox-desc-6;title:Sunset Run to Devereux;" title="Sunset Run to Devereux"><img src="media/devereux.JPG" class="img-fluid figure-img" width="200" alt="Sunset Run to Devereux"></a></p>
+<p><a href="media/devereux.JPG" class="lightbox" data-glightbox="description: .lightbox-desc-6;title:Sunset Run to Devereux;" data-gallery="hiking" title="Sunset Run to Devereux"><img src="media/devereux.JPG" class="img-fluid figure-img" width="200" alt="Sunset Run to Devereux"></a></p>
 <figcaption>Sunset Run to Devereux</figcaption>
 </figure>
 </div>
@@ -236,17 +216,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-
-</main> <!-- /main -->
+</main>  
+</div>
+ <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     

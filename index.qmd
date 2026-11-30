@@ -5,7 +5,7 @@ image: media/headshot.jpg
 toc: false
 
 about:
-  template: solana
+  template: jolla
   image-shape: round
   image-width: 17em
   
