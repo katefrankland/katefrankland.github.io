@@ -8,18 +8,12 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - text: about me
+      - text: About Me
         menu:
-          - text: Pets
-            href: pets.qmd
-          - text: Baking
-            href: baking.qmd
-          - text: What's Next?
-            href: whats_next.qmd
       - href: projects.qmd
         text: Projects
-      - href: Hobbies.qmd
-        text: Hobbies
+      - href: Blog.qmd
+        text: Blog
       - href: resume.qmd
         text: Resume
 
