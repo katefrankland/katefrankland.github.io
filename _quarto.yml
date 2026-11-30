@@ -2,14 +2,15 @@ project:
   type: website
   output-dir: docs
 
+about:
+  template: jolla
+
 website:
   title: "Kate Frankland"
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - href: about.qmd
-      - text: About Me
       - href: projects.qmd
         text: Projects
       - href: blog.qmd
