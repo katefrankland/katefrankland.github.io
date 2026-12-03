@@ -1,6 +1,8 @@
+cat > _quarto.yml <<'EOF'
 project:
   type: website
   output-dir: docs
+  execute-dir: project
 
 about:
   template: jolla
@@ -11,6 +13,12 @@ website:
     left:
       - href: index.qmd
         text: Home
+      - text: about me
+        menu:
+          - text: Pets
+            href: pets.qmd
+          - text: Baking
+            href: baking.qmd
       - href: projects.qmd
         text: Projects
       - href: blog.qmd
@@ -27,3 +35,4 @@ format:
     page-layout: full
 
 editor: visual
+EOF
