@@ -9,6 +9,9 @@ format:
     toc: true
     code-fold: true
     code-summary: "Show R code"
+  pdf:
+    toc: true
+    number-sections: true
 execute:
   warning: false
   message: false
