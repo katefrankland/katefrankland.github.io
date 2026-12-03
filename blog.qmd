@@ -1,1 +1,13 @@
 
+---
+title: "Blog"
+listing:
+  contents: posts
+  sort: "date desc"
+  type: default
+  categories: true
+  fields:
+    - title
+    - date
+    - categories
+---
