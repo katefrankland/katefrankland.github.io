@@ -23,7 +23,7 @@ body {
   background: #fff;
   display: inline-block;
   vertical-align: top;
-  text-align: center;
+  text-align: left;
   cursor: pointer;
 }
 
@@ -60,66 +60,38 @@ body {
    BLOG LISTING
    ========================= */
 
-#quarto-listing {
-  text-align: left;
-  margin: 30px auto;
-  max-width: 950px;
+
+/* BLOG FONT AND ALIGNMENT */
+
+#quarto-listing,
+#quarto-listing * {
+  font-family: "URWGothic", sans-serif !important;
+  text-align: left !important;
 }
 
-/* Individual blog posts */
-
+/* Align blog posts to the left */
 #quarto-listing .quarto-post {
-  background-color: #fff;
-  border: 1px solid #f2c6d8;
-  border-radius: 12px;
-  padding: 24px;
-  margin-bottom: 22px;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  text-align: left;
+  text-align: left !important;
+  justify-content: flex-start;
 }
 
-#quarto-listing .quarto-post:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
-}
-
-/* Blog post titles */
-
+/* Blog titles */
 #quarto-listing .listing-title {
-  color: #593747;
-  font-size: 1.4rem;
-  font-weight: 600;
-  text-align: left;
-  text-decoration: none;
+  text-align: left !important;
+  font-family: "URWGothic", sans-serif !important;
 }
 
-#quarto-listing .listing-title:hover {
-  color: #c46b91;
+/* Blog descriptions */
+#quarto-listing .listing-description {
+  text-align: left !important;
+  font-family: "URWGothic", sans-serif !important;
 }
 
-/* Blog post dates and categories */
-
+/* Dates and categories */
 #quarto-listing .listing-date,
 #quarto-listing .listing-categories {
-  color: #a16c83;
-  font-size: 0.85rem;
-  text-align: left;
-}
-
-/* Blog post descriptions */
-
-#quarto-listing .listing-description {
-  color: #725866;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  text-align: left;
-}
-
-/* Blog post images */
-
-#quarto-listing img {
-  border-radius: 8px;
+  text-align: left !important;
+  font-family: "URWGothic", sans-serif !important;
 }
 
 /* =========================
