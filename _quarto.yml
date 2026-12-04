@@ -1,4 +1,3 @@
-cat > _quarto.yml <<'EOF'
 project:
   type: website
   output-dir: docs
@@ -35,4 +34,3 @@ format:
     page-layout: full
 
 editor: visual
-EOF

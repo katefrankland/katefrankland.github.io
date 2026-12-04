@@ -77,7 +77,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
@@ -177,7 +176,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-   
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
@@ -196,9 +194,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-about-jolla column-page-left">
+ <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Mapping the Eaton and Palisades Fires</h1>
   <div class="quarto-categories">
@@ -206,41 +203,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div class="quarto-category">Geospatial Analysis</div>
   </div>
   </div>
-
-
-
 <div class="quarto-title-meta column-page-left">
-
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
              <p>Kate Frankland </p>
           </div>
   </div>
-    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 2, 2026</p>
     </div>
   </div>
-  
-    
   </div>
-  
-
-
-</header>
-
+</header><main class="content column-page-left" id="quarto-document-content">
 
 <section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<h2 data-anchor-id="introduction">Introduction</h2>
 <p>The Eaton and Palisades Fires occurred in Los Angeles County in January 2025, causing extensive damage to residential communities, natural landscapes, and surrounding ecosystems. These fires highlighted the importance of understanding wildfire impacts from both environmental and social perspectives.</p>
 <p>In this analysis, I use Landsat 8 satellite imagery and fire perimeter data to examine the areas affected by the Eaton and Palisades Fires. Specifically, I create false-color imagery and overlay the fire perimeter boundaries to visualize the locations of burn scars. This approach is useful because infrared bands can help distinguish burned areas and changes in vegetation more clearly than standard true-color imagery.</p>
 <p>Highlights: - Using xarray and rioxarray tools to explore data and restore the CRS. - Exploring false color imagery using infrared bands to see where burn scars are present. - Reprojecting both fire perimeters to match the raster CRS and then overlaying them to the false color image.</p>
 </section>
 <section id="data" class="level2">
-<h2 class="anchored" data-anchor-id="data">Data</h2>
+<h2 data-anchor-id="data">Data</h2>
 <p>For this assignment, Landsat 8 satellite data and Perimeter data for the Palisades and Eaton fires are being used.</p>
 <ol type="1">
 <li><p>The Landsat 8 satellite data was provided in a Google Drive link for the purpose of this assignment, but was originally sourced from the Microsoft Planetary Computer data catalog. This data uses five different bands, and is focused on the Los Angeles County area for the visualization.</p></li>
@@ -248,7 +234,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 </section>
 <section id="eaton-and-palisades-fire-scars-with-false-color-visualization" class="level2">
-<h2 class="anchored" data-anchor-id="eaton-and-palisades-fire-scars-with-false-color-visualization">Eaton and Palisades Fire Scars with False Color Visualization</h2>
+<h2 data-anchor-id="eaton-and-palisades-fire-scars-with-false-color-visualization">Eaton and Palisades Fire Scars with False Color Visualization</h2>
 <ul>
 <li>First, the appropriate packages are loaded and shapefiles are read in using geopandas and xarray. The CRS of each dataset is looked at to see how the spatial data is displayed. Checking the CRS is an important step as we want to ensure the same spatial reference system is used so they are accurately overlaid on a map.</li>
 </ul>
@@ -287,7 +273,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>landsat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="fire-perimeter-data-exploration" class="level2">
-<h2 class="anchored" data-anchor-id="fire-perimeter-data-exploration">Fire Perimeter Data Exploration</h2>
+<h2 data-anchor-id="fire-perimeter-data-exploration">Fire Perimeter Data Exploration</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>eaton.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>palisades.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find the CRS </span></span>
@@ -297,7 +283,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Palisades CRS"</span>, palisades.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="satellite-imagery-data" class="level2">
-<h2 class="anchored" data-anchor-id="satellite-imagery-data">Satellite Imagery Data</h2>
+<h2 data-anchor-id="satellite-imagery-data">Satellite Imagery Data</h2>
 <ul>
 <li>Before visualizing the satellite data, the CRS is being looked at using rioxarray.</li>
 </ul>
@@ -311,7 +297,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(landsat.rio.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="true-color-imagery" class="level2">
-<h2 class="anchored" data-anchor-id="true-color-imagery">True Color Imagery</h2>
+<h2 data-anchor-id="true-color-imagery">True Color Imagery</h2>
 <ul>
 <li>Red, green, and blue landsat bands are used to create a true color composite, creating a baseline to compare the false color composite with.</li>
 </ul>
@@ -333,7 +319,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    robust <span class="op">=</span> <span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="false-color-imagery" class="level2">
-<h2 class="anchored" data-anchor-id="false-color-imagery">False Color Imagery</h2>
+<h2 data-anchor-id="false-color-imagery">False Color Imagery</h2>
 <ul>
 <li>To highlight the areas that have been affected by the fire, a fake color composite using shortwaver infrared 2,near infrared, and red spectral b ands are used. This combiantion of bands is beneficial for this analysis as it can make the burn scars and changes in vegetation/surroundings areas more distinguishable.</li>
 </ul>
@@ -344,7 +330,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    robust <span class="op">=</span> <span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="mapping-false-color-imagery-with-fire-boundaries" class="level2">
-<h2 class="anchored" data-anchor-id="mapping-false-color-imagery-with-fire-boundaries">Mapping False Color Imagery with Fire Boundaries</h2>
+<h2 data-anchor-id="mapping-false-color-imagery-with-fire-boundaries">Mapping False Color Imagery with Fire Boundaries</h2>
 <ul>
 <li>The next step is to overlay the Eaton and Palisades fireperimeter boundaries onto the satellite imagery. Each dataset is reprojected to match the CRS of the landsat raster, which helps to make sure that hte fire perimeters are accurately aligned with the satellite imagery. Different colors are used to distinguish the boundaries of each fire.</li>
 </ul>
@@ -383,13 +369,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="interpretation" class="level2">
-<h2 class="anchored" data-anchor-id="interpretation">Interpretation</h2>
+<h2 data-anchor-id="interpretation">Interpretation</h2>
 <ul>
 <li>This map displays the landsat false color composite with the geogrpahic boundaries of the eaton and palisades fires. Overlaying the perimeters makes it easier to identify each fire.</li>
 </ul>
 </section>
 <section id="part-2---land-cover-statistics" class="level2">
-<h2 class="anchored" data-anchor-id="part-2---land-cover-statistics">Part 2 - Land Cover Statistics</h2>
+<h2 data-anchor-id="part-2---land-cover-statistics">Part 2 - Land Cover Statistics</h2>
 <ul>
 <li>Our lesosn fromo week 8 this quarter uses datasets from the Microsoft Planetary COmputer as well as from the Eaton and Palisades fires, where we are using the shapefiles. Combining these data types together allows us to see the amount of land cover type within each boundary.</li>
 </ul>
@@ -444,7 +430,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>lulc_clip <span class="op">=</span> lulc.rio.clip_box(<span class="op">*</span>eaton_reprojected.total_bounds).rio.clip(eaton_reprojected.geometry)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="visualizing-with-the-eaton-perimeter" class="level2">
-<h2 class="anchored" data-anchor-id="visualizing-with-the-eaton-perimeter">Visualizing with the Eaton Perimeter</h2>
+<h2 data-anchor-id="visualizing-with-the-eaton-perimeter">Visualizing with the Eaton Perimeter</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Classes present in the clipped raster</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>present <span class="op">=</span> labels[labels[<span class="st">'code'</span>].isin(np.unique(lulc_clip)) <span class="op">&amp;</span> (labels[<span class="st">'code'</span>] <span class="op">!=</span> <span class="dv">0</span>)]</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -468,10 +454,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 </section>
 <section id="land-cover-statistics" class="level2">
-<h2 class="anchored" data-anchor-id="land-cover-statistics">Land Cover Statistics</h2>
+<h2 data-anchor-id="land-cover-statistics">Land Cover Statistics</h2>
 </section>
 <section id="references" class="level2">
-<h2 class="anchored" data-anchor-id="references">References</h2>
+<h2 data-anchor-id="references">References</h2>
 <ul>
 <li><p>CAL FIRE (2025). Palisades and Eaton Dissolved Fire Perimeters. ArcGIS Hub. https://hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about↩︎</p></li>
 <li><p>Planetary Computer. (1982 – Present). Landsat Collection 2 (Level-2). Microsoft. 10.5066/P9OGBGM6↩︎</p></li>
@@ -482,17 +468,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 </section>
-
-</main> <!-- /main -->
+</main>  
+</div>
+ <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
