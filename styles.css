@@ -1,15 +1,24 @@
-/* css styles */
+
+/* =========================
+   GENERAL WEBSITE STYLING
+   ========================= */
+
 body {
-  background-color: #ffe6f0; 
+  background-color: #ffe6f0;
+  font-family: "URWGothic", sans-serif;
 }
 
+/* =========================
+   PROJECT CARDS
+   ========================= */
+
 .project-card {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 16px;
+  border: 1px solid #f2c6d8;
+  border-radius: 12px;
+  padding: 18px;
   margin: 20px 10px;
   width: 280px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
   transition: box-shadow 0.3s ease, transform 0.3s ease;
   background: #fff;
   display: inline-block;
@@ -19,25 +28,25 @@ body {
 }
 
 .project-card:hover {
-  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
   transform: translateY(-5px);
 }
 
 .project-card img {
   max-width: 100%;
-  border-radius: 6px;
+  border-radius: 8px;
   margin-bottom: 12px;
 }
 
 .project-card h3 {
   font-size: 1.2rem;
   margin: 10px 0 8px;
-  color: #222;
+  color: #593747;
 }
 
 .project-card p {
   font-size: 0.9rem;
-  color: #555;
+  color: #725866;
   margin: 0;
 }
 
@@ -45,25 +54,90 @@ body {
   text-decoration: none;
   color: inherit;
   display: block;
-  
-
 }
 
-/* Left-align blog listing */
+/* =========================
+   BLOG LISTING
+   ========================= */
+
 #quarto-listing {
   text-align: left;
-  margin-left: 0;
-  margin-right: auto;
+  margin: 30px auto;
+  max-width: 950px;
 }
+
+/* Individual blog posts */
 
 #quarto-listing .quarto-post {
+  background-color: #fff;
+  border: 1px solid #f2c6d8;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   text-align: left;
-  justify-content: flex-start;
 }
 
-#quarto-listing .listing-title,
-#quarto-listing .listing-date,
-#quarto-listing .listing-categories,
-#quarto-listing .listing-description {
+#quarto-listing .quarto-post:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* Blog post titles */
+
+#quarto-listing .listing-title {
+  color: #593747;
+  font-size: 1.4rem;
+  font-weight: 600;
   text-align: left;
+  text-decoration: none;
+}
+
+#quarto-listing .listing-title:hover {
+  color: #c46b91;
+}
+
+/* Blog post dates and categories */
+
+#quarto-listing .listing-date,
+#quarto-listing .listing-categories {
+  color: #a16c83;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+/* Blog post descriptions */
+
+#quarto-listing .listing-description {
+  color: #725866;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* Blog post images */
+
+#quarto-listing img {
+  border-radius: 8px;
+}
+
+/* =========================
+   HEADINGS
+   ========================= */
+
+h1, h2, h3 {
+  color: #593747;
+}
+
+/* =========================
+   LINKS
+   ========================= */
+
+a {
+  color: #b85c83;
+}
+
+a:hover {
+  color: #85405e;
 }
