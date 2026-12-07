@@ -189,3 +189,39 @@ h1, h2, h3, h4 {
   color: var(--berry) !important;
 }
 
+/* =========================
+   LEFT-ALIGN WEBSITE CONTENT
+   ========================= */
+
+body {
+  text-align: left;
+}
+
+main,
+main.content,
+#quarto-content,
+.quarto-title-block,
+.quarto-title,
+.quarto-about-jolla {
+  text-align: left;
+}
+
+h1, h2, h3, h4,
+p,
+ul, ol, li,
+figcaption,
+blockquote {
+  text-align: left;
+}
+
+/* Blog post content */
+.quarto-post,
+#quarto-document-content {
+  text-align: left;
+}
+
+/* Images and figures */
+figure,
+.quarto-figure {
+  text-align: left;
+}
