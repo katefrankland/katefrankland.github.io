@@ -1,52 +1,52 @@
 [
   {
-    "objectID": "tidepooling.html",
-    "href": "tidepooling.html",
-    "title": "Tidepooling Field Guide",
+    "objectID": "posts/EDS223-geospatial-analysis/index.html",
+    "href": "posts/EDS223-geospatial-analysis/index.html",
+    "title": "EDS 223 - West Coast Aquaculture Analysis",
     "section": "",
-    "text": "This guide was created for my ES40 course to document and share species observations during tidepool explorations around UCSB.\n\n\n\nTidepooling Guide Cover\n\n\n\n\n📄 View Printable PDF"
+    "text": "Exclusive Economic Zones (EEZs) on the West Coast of the United States have the potential to support sustainable aquaculture, providing opportunties to expand seafood production in an environemntally responsible waywhile helping to meet the growing demand for seafood. Throughout this post, I will organize and analyze spatial datasets to create maps identifying areas with suitable environmental conditions for different aquaculture species, particularly looking at oysters and Pacific calico scallops.\nResearch Question: Which West Coast Exclusive Economic Zones contain the greatest amount of potentially suitable habitat for oyster and Pacific calico scallop aquaculture based on the environmental parameters of sea surface temperature and ocean depth?"
   },
   {
-    "objectID": "projects.html",
-    "href": "projects.html",
-    "title": "Projects",
-    "section": "",
-    "text": "On this page, you will find a selection of my past coursework from geography and environmental studies classes.\n\n \n\nGEOG 176C – Mapping Nitrate Contamination in Fresno County\n\n\n\nThis final project for Geography 176C is a spatial analysis of nitrate contamination in Fresno County domestic wells. This project applies kriging, spatial joins, and hot spot analysis to examine environmental justice concerns in relation to cropland proximity.\n\n\n\n\n\nGEOG 176B – Transportation Planning for the Olympics\n\n\n\nThis final project for my Geography 176B course focused on Los Angeles’ transportation system, and if it is capable to handle the incoming population flux for the 2028 Olympics.\n\n\n\n \n\nES 40 – Tidepooling Field Guide\n\n\n\nAn illustrated guide to tidepooling near UCSB, created for my ES 40 course. The guide highlights species identification and how to properly tidepool!\n\n\n\n\n\nENVS 193DS – Affective Data Visualization\n\n\n\nUsing personal data analyzing running mileage, sleep, and caloric intake patterns."
+    "objectID": "posts/EDS223-geospatial-analysis/index.html#oyster-map-creation",
+    "href": "posts/EDS223-geospatial-analysis/index.html#oyster-map-creation",
+    "title": "EDS 223 - West Coast Aquaculture Analysis",
+    "section": "Oyster Map Creation",
+    "text": "Oyster Map Creation\n\n\nShow R code\n# Map creation\n\n#Create color values \npink_theme &lt;- c(\"#eec0cd\", \"#f39bcc\", \"#e81ea4\", \"#a9074d\")\n\noyster_map &lt;- tm_basemap(\"OpenStreetMap\") + \n  tm_shape(ez_summary) + \n  tm_polygons(\n    fill = \"suitable_km2\", \n    fill.scale = tm_scale_continuous(values = pink_theme), \n    fill_alpha = 0.6, \n    fill.legend = tm_legend(\n      title = \"Suitable area (km2)\", \n      position = tm_pos_out(\"right\", \"center\"), \n      width = 12, \n      height = 15\n    ),\n    col = \"black\"\n  ) + \n  tm_graticules() + \n  tm_scalebar(position = c(\"left\", \"bottom\"), text.size = 0.5) + \n  tm_compass(position = c(\"right\", \"top\")) + \n  tm_options(components.autoscale = FALSE) + \n  tm_title(\"Oyster Suitability Analysis for West Coast EEZs\", size = 1)\n\n# Display map\noyster_map"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Kate Frankland",
-    "section": "",
-    "text": "Hello! My name is Kate Frankland, and I am a student in the Master of Environmental Data Science program at the Bren School at UC Santa Barbara. I also completed my undergraduate education at UCSB, earning a B.S. in Environmental Studies and a B.A. in Geography. My academic interests include topics in conservation, sustainability, and marine processes."
+    "objectID": "posts/EDS223-geospatial-analysis/index.html#pacific-calico-scallop-map-creation",
+    "href": "posts/EDS223-geospatial-analysis/index.html#pacific-calico-scallop-map-creation",
+    "title": "EDS 223 - West Coast Aquaculture Analysis",
+    "section": "Pacific Calico Scallop Map Creation",
+    "text": "Pacific Calico Scallop Map Creation\n\nTo find the suitability for the Pacific Calico Scallops using environmental thresholds that made sense for this species, the code previosuly used for the oysters was edited. For the scallop criteria, the sea surface temperature should be between 21 to 31 degrees Celsius, and the ocean depth should be between 0 and 180 meters below sea level. The SST and bathymetry rasters were reclassified into suitable and unsuitable categories, with the resulting rasters multiplied to identify cells that are in the areas that meet both requirements.\n\n\n\nShow R code\n# Suitability for the Pacific Calico Scallop \n# Suitability parameters\n# Depth range: 0-180 meters below sea level\n\n# Reclassify SST for the CA mussel \nscallop_sst_rcl &lt;- matrix(\n  c(\n    -Inf, -21, 0,       # Unsuitable\n    21, 31, 1,         # Suitable\n    31, Inf, 0         # Unsuitable\n  ),\n  ncol = 3,\n  byrow = TRUE\n)\n\nscallop_sst_suitability &lt;- classify(\n  sst_celsius,\n  rcl = scallop_sst_rcl,\n  right = FALSE\n)\n\n# Project and resample depth to match SST raster\nscallop_depth_projected &lt;- project(\n  resampled_depth,\n  sst_celsius,\n  method = \"bilinear\"\n)\n\n# Reclassify depth for Pacific calico scallop\nscallop_depth_rcl &lt;- matrix(\n  c(\n    -Inf, -180, 0,    # Unsuitable\n    -180, 0, 1,       # Suitable\n    0, Inf, 0         # Unsuitable\n  ),\n  ncol = 3,\n  byrow = TRUE\n)\n\nscallop_depth_suitability &lt;- classify(\n  scallop_depth_projected,\n  rcl = scallop_depth_rcl,\n  right = FALSE\n)\n\n# Check that CRS matches\nsame.crs(\n  scallop_sst_suitability,\n  scallop_depth_suitability\n)\n\n# Combine the rasters\nscallop_suitable_zones &lt;- c(\n  scallop_sst_suitability,\n  scallop_depth_suitability\n)\n\n# Multiply suitable zones to find suitable locations\nscallop_suitable_locations &lt;- lapp(\n  scallop_suitable_zones,\n  fun = function(sst, depth) sst * depth\n)\n\n\n# Select suitable cells within West Coast EEZs\nscallop_eez_rast &lt;- rasterize(\n  ez_data,\n  scallop_suitable_locations,\n  field = \"rgn_id\"\n)\n\n# Find area of grid cells\nscallop_cell_size &lt;- cellSize(\n  scallop_suitable_locations,\n  unit = \"km\"\n)\n\n# Only want the suitable cells\nscallop_suitable_area &lt;-\n  scallop_suitable_locations * scallop_cell_size\n\n# Calculate suitable area by EEZ\nscallop_eez_suitable &lt;- zonal(\n  scallop_suitable_area,\n  scallop_eez_rast,\n  fun = \"sum\",\n  na.rm = TRUE\n)\n\n# Rename suitable area column\nscallop_eez_suitable &lt;- scallop_eez_suitable |&gt;\n  rename(\n    suitable_km2 = lyr1\n  )\n\n# Join suitable area to EEZ polygons\nscallop_summary &lt;- ez_data |&gt;\n  left_join(scallop_eez_suitable, by = \"rgn_id\")\n\n# Check results\nhead(scallop_summary)"
   },
   {
-    "objectID": "GEOG176C_Project.html",
-    "href": "GEOG176C_Project.html",
-    "title": "Geography 176C Project",
-    "section": "",
-    "text": "This project was completed for Geography 176C and explores nitrate contamination in Fresno County, California. Using GIS, I examined how proximity to almond and grape crops relates to groundwater contamination.\n\n\n\nGIS Poster\n\n\n📄 View Full Poster (JPG)"
+    "objectID": "posts/EDS223-geospatial-analysis/index.html#scallop-map-creation",
+    "href": "posts/EDS223-geospatial-analysis/index.html#scallop-map-creation",
+    "title": "EDS 223 - West Coast Aquaculture Analysis",
+    "section": "Scallop Map Creation",
+    "text": "Scallop Map Creation\n\n\nShow R code\n# Scallop color theme \n\nscallop_theme &lt;- c(\"#f9d0f1\", \"#f6a8a8\", \"#cc5f5f\", \"#f9529a\")\n\nscallop_map &lt;- tm_basemap(\"OpenStreetMap\") + \n  tm_shape(scallop_summary) + \n  tm_polygons(\n    fill = \"suitable_km2\", \n    fill.scale = tm_scale_continuous(values = scallop_theme), \n    fill_alpha = 0.6, \n    fill.legend = tm_legend(\n      title = \"Suitable area (km2)\", \n      position = tm_pos_out(\"right\", \"center\"), \n      width = 12, \n      height = 15\n    ),\n    col = \"black\"\n  ) + \n  tm_graticules() + \n  tm_scalebar(position = c(\"left\", \"bottom\"), text.size = 0.5) + \n  tm_compass(position = c(\"right\", \"top\")) + \n  tm_options(components.autoscale = FALSE) + \n  tm_title(\"Pacific Calico Scallop Suitability Analysis for West Coast EEZs\", \n  size = 1\n  )\n\n# Display map\nscallop_map"
   },
   {
-    "objectID": "ENVS193DS.html",
-    "href": "ENVS193DS.html",
-    "title": "ENVS 193DS – Homework 3: Affective Data Visualization",
-    "section": "",
-    "text": "Open the standalone HTML in a new tab"
+    "objectID": "posts/EDS223-geospatial-analysis/index.html#results",
+    "href": "posts/EDS223-geospatial-analysis/index.html#results",
+    "title": "EDS 223 - West Coast Aquaculture Analysis",
+    "section": "Results",
+    "text": "Results\nOyster Map Interpretation: The oyster suitability map shows the distribution of suitable habitat across the West Coast EEZs based on sea surface temperatures between 11-30 degrees Celcius and ocean depths that are 0-70 meters below sea level. Suitable habitat is primarily concentrated in parts of Central and Southern California, and parts of Washington State. Based on the selected temperature and depth criteria, these regions have the most potential for oyster aquaculture success.\nScallop map interpretation: The Pacific Calico Scallop Suitability Map shows the distribution of suitable habitat across the West Coast EEZs based on sea surface temperatures between 21-31 degrees Celcius and with ocean depths between 0-180 meters below sea level. The areas that appear to be the most suitable are in the northern portion of map along the coasts of Oregon and Washington. Parts of Central and Southern California also have suitable habitat, but based on the temperature and depth criteria, the northern portion of the coast would be of greater potential for scallop aquaculture development."
   },
   {
-    "objectID": "baking.html",
-    "href": "baking.html",
-    "title": "Baking",
-    "section": "",
-    "text": "Baking is one of my favorite hobbies; I try to make my house a batch of some type of treat every couple of weeks. Below, I put a picture of each of my roommate’s favorite treat that I have made.\n\n\n\n\n\n\nAmanda’s Favorite Chocolate Cake with Vanilla Buttercream!\n\n\n\n\n\n\n\nBrenna’s Favorite Chocolate Chip Cookies!\n\n\n\n\n\n\n\nHilyan’s Favorite Brown Butter Toffee Chip Cookies!\n\n\n\n\n\n\n\n\n\nErica’s Favorite Pumpkin Muffins!\n\n\n\n\n\n\n\nNiyaz’s Favorite Smores Cookies!\n\n\n\n\n\n\n\n\n\nChocolate cake with vanilla buttercream!\n\n\nChocolate Chip Cookies!\n\n\nBrown Butter Toffee Chip Cookies!\n\n\nPumpkin Muffins and Scones!\n\n\nSmores Cookies!"
+    "objectID": "posts/EDS223-geospatial-analysis/index.html#discussion",
+    "href": "posts/EDS223-geospatial-analysis/index.html#discussion",
+    "title": "EDS 223 - West Coast Aquaculture Analysis",
+    "section": "Discussion",
+    "text": "Discussion\nThe results from the oyster and scallop maps show that there is potential for marine aquaculture across the West Coast, while it does cary based on the environmental requirements for each individual species. For Oysters, suitable habitat was identified in Central and Southern California and Washington state, while the Scallops were most suitable to be in areas in Oregon and Washington.\nLimitations that should be considered for htis analysis is that only two variables were used, and we did not include other potentially important factors such as ecological interactions, ocean currents, pH, and regulations, all which may influence aquaculture success and would make this analysis more comprehensive."
   },
   {
-    "objectID": "GEOG176B_Project.html",
-    "href": "GEOG176B_Project.html",
-    "title": "GEOG176B Final Project",
-    "section": "",
-    "text": "In this group project, we analyzed how Los Angeles’ transportation systems are equipped to meet the demands of the upcoming Olympics, with a focus on current infrastructure capacity and the populations it is designed to serve. \n📄 View Presentation Slides (PDF)"
+    "objectID": "posts/EDS223-geospatial-analysis/index.html#conclusion",
+    "href": "posts/EDS223-geospatial-analysis/index.html#conclusion",
+    "title": "EDS 223 - West Coast Aquaculture Analysis",
+    "section": "Conclusion",
+    "text": "Conclusion\nOverall, this analysis demonstrates the importance of spatial analysis tools in evaluating potential marine aquaculture locations. By combining sea surface temperature and bathymetry data, we were able to identify areas across West Coast Exclusive Economic Zones that meet the selected environmental criteria for each species.The results highlight how suitable habitat varies depending on the environmental requirements of each species, as well as the differences in potential suitability across West Coast EEZs. These findings demonstrate how geospatial analysis can help identify promising areas for marine aquaculture and support more informed decisions about where aquaculture operations could be developed."
   },
   {
     "objectID": "Hobbies.html",
@@ -63,6 +63,41 @@
     "text": "Gaviota Wind Caves\n\n\n\n\n\n\n\nGaviota Wind Caves\n\n\n\n\n\n\n\nNorth Campus Open Space Pond Trail\n\n\n\n\n\n\n\n\n\nCold Springs Loop\n\n\n\n\n\n\n\nRunning Buddies\n\n\n\n\n\n\n\nSunset Run to Devereux\n\n\n\n\n\n\n\n\n\n\nGaviota Wind Caves!\n\n\nGaviota Wind Caves, another angle!\n\n\nNorth Campus Open Space Pond Trail!\n\n\nCold Springs Loop hike!\n\n\nRun with Erica!\n\n\nSunset Run to Devereux!"
   },
   {
+    "objectID": "tidepooling.html",
+    "href": "tidepooling.html",
+    "title": "Tidepooling Field Guide",
+    "section": "",
+    "text": "This guide was created for my ES40 course to document and share species observations during tidepool explorations around UCSB.\n\n\n\nTidepooling Guide Cover\n\n\n\n\n📄 View Printable PDF"
+  },
+  {
+    "objectID": "baking.html",
+    "href": "baking.html",
+    "title": "Baking",
+    "section": "",
+    "text": "Baking is one of my favorite hobbies; I try to make my house a batch of some type of treat every couple of weeks. Below, I put a picture of each of my roommate’s favorite treat that I have made.\n\n\n\n\n\n\nAmanda’s Favorite Chocolate Cake with Vanilla Buttercream!\n\n\n\n\n\n\n\nBrenna’s Favorite Chocolate Chip Cookies!\n\n\n\n\n\n\n\nHilyan’s Favorite Brown Butter Toffee Chip Cookies!\n\n\n\n\n\n\n\n\n\nErica’s Favorite Pumpkin Muffins!\n\n\n\n\n\n\n\nNiyaz’s Favorite Smores Cookies!\n\n\n\n\n\n\n\n\n\nChocolate cake with vanilla buttercream!\n\n\nChocolate Chip Cookies!\n\n\nBrown Butter Toffee Chip Cookies!\n\n\nPumpkin Muffins and Scones!\n\n\nSmores Cookies!"
+  },
+  {
+    "objectID": "project page files /GEOG176B_Project.html",
+    "href": "project page files /GEOG176B_Project.html",
+    "title": "GEOG176B Final Project",
+    "section": "",
+    "text": "In this group project, we analyzed how Los Angeles’ transportation systems are equipped to meet the demands of the upcoming Olympics, with a focus on current infrastructure capacity and the populations it is designed to serve. \n📄 View Presentation Slides (PDF)"
+  },
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Blog",
+    "section": "",
+    "text": "Mapping the Eaton and Palisades Fires\n\n\nWildfire Analysis\nGeospatial Analysis\n\n\n\n\n\nDec 2, 2026\n\n\n\n\n\n\n\nEDS 223 - West Coast Aquaculture Analysis\n\n\nGeospatial Analysis\n\n\n\n\n\nDec 2, 2026\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Kate Frankland",
+    "section": "",
+    "text": "Hello! My name is Kate Frankland, and I am a student in the Master of Environmental Data Science program at the Bren School at UC Santa Barbara. I also completed my undergraduate education at UCSB, earning a B.S. in Environmental Studies and a B.A. in Geography. My academic interests include topics in conservation, sustainability, and marine processes."
+  },
+  {
     "objectID": "pets.html",
     "href": "pets.html",
     "title": "pets",
@@ -70,10 +105,122 @@
     "text": "I love animals and am lucky to have a few in my life! Back home, my family has a beautiful Belgian Malinois-Shepherd mix named Sadie, and a very fluffy cat named Mittens. At my college house, my roommates and I have a cat named Bear—he’s incredibly comforting and always around when we need a little extra love.\n\n\n\n\n\n\nSadie on a walk!\n\n\n\n\n\n\n\nSadie and her favorite toy!\n\n\n\n\n\n\n\nSadie stopping to smell some flowers!\n\n\n\n\n\n\n\n\n\nMittens, my family cat!\n\n\n\n\n\n\n\nMy roommate’s cat, Bear!!\n\n\n\n\n\n\n\nMy roommate’s cat, Bear!!\n\n\n\n\n\n\n\n\n\nSadie on a walk!\n\n\nSadie and her favorite toy!\n\n\nSadie stopping to smell some flowers!\n\n\nMittens, my family cat!\n\n\nMy roommate’s cat, Bear!!\n\n\nMy roommate’s cat, Bear!!"
   },
   {
+    "objectID": "project page files /GEOG176C_Project.html",
+    "href": "project page files /GEOG176C_Project.html",
+    "title": "Geography 176C Project",
+    "section": "",
+    "text": "This project was completed for Geography 176C and explores nitrate contamination in Fresno County, California. Using GIS, I examined how proximity to almond and grape crops relates to groundwater contamination.\n\n\n\nGIS Poster\n\n\n📄 View Full Poster (JPG)"
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "On this page, you will find a selection of my past coursework from geography and environmental studies classes.\n\n \n\nGEOG 176C – Mapping Nitrate Contamination in Fresno County\n\n\n\nThis final project for Geography 176C is a spatial analysis of nitrate contamination in Fresno County domestic wells. This project applies kriging, spatial joins, and hot spot analysis to examine environmental justice concerns in relation to cropland proximity.\n\n\n\n\n\nGEOG 176B – Transportation Planning for the Olympics\n\n\n\nThis final project for my Geography 176B course focused on Los Angeles’ transportation system, and if it is capable to handle the incoming population flux for the 2028 Olympics.\n\n\n\n \n\nES 40 – Tidepooling Field Guide\n\n\n\nAn illustrated guide to tidepooling near UCSB, created for my ES 40 course. The guide highlights species identification and how to properly tidepool!\n\n\n\n\n\nENVS 193DS – Affective Data Visualization\n\n\n\nUsing personal data analyzing running mileage, sleep, and caloric intake patterns."
+  },
+  {
     "objectID": "resume.html",
     "href": "resume.html",
     "title": "resume",
     "section": "",
     "text": "You can view or download my resume below:\n\n\nDownload Resume PDF"
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html",
+    "href": "posts/EDS220-wildfires/index.html",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "",
+    "text": "The Eaton and Palisades Fires occurred in Los Angeles County in January 2025, causing extensive damage to residential communities, natural landscapes, and surrounding ecosystems. These fires highlighted the importance of understanding wildfire impacts from both environmental and social perspectives.\nIn this analysis, I use Landsat 8 satellite imagery and fire perimeter data to examine the areas affected by the Eaton and Palisades Fires. Specifically, I create false-color imagery and overlay the fire perimeter boundaries to visualize the locations of burn scars. This approach is useful because infrared bands can help distinguish burned areas and changes in vegetation more clearly than standard true-color imagery.\nHighlights: - Using xarray and rioxarray tools to explore data and restore the CRS. - Exploring false color imagery using infrared bands to see where burn scars are present. - Reprojecting both fire perimeters to match the raster CRS and then overlaying them to the false color image."
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html#introduction",
+    "href": "posts/EDS220-wildfires/index.html#introduction",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "",
+    "text": "The Eaton and Palisades Fires occurred in Los Angeles County in January 2025, causing extensive damage to residential communities, natural landscapes, and surrounding ecosystems. These fires highlighted the importance of understanding wildfire impacts from both environmental and social perspectives.\nIn this analysis, I use Landsat 8 satellite imagery and fire perimeter data to examine the areas affected by the Eaton and Palisades Fires. Specifically, I create false-color imagery and overlay the fire perimeter boundaries to visualize the locations of burn scars. This approach is useful because infrared bands can help distinguish burned areas and changes in vegetation more clearly than standard true-color imagery.\nHighlights: - Using xarray and rioxarray tools to explore data and restore the CRS. - Exploring false color imagery using infrared bands to see where burn scars are present. - Reprojecting both fire perimeters to match the raster CRS and then overlaying them to the false color image."
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html#data",
+    "href": "posts/EDS220-wildfires/index.html#data",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Data",
+    "text": "Data\nFor this assignment, Landsat 8 satellite data and Perimeter data for the Palisades and Eaton fires are being used.\n\nThe Landsat 8 satellite data was provided in a Google Drive link for the purpose of this assignment, but was originally sourced from the Microsoft Planetary Computer data catalog. This data uses five different bands, and is focused on the Los Angeles County area for the visualization.\nThe Palisades and Eaton fire perimeter data is sourced from ArcGIS, providing boundary information. These are vector datasets that show the geographic boundaries of each fire."
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html#eaton-and-palisades-fire-scars-with-false-color-visualization",
+    "href": "posts/EDS220-wildfires/index.html#eaton-and-palisades-fire-scars-with-false-color-visualization",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Eaton and Palisades Fire Scars with False Color Visualization",
+    "text": "Eaton and Palisades Fire Scars with False Color Visualization\n\nFirst, the appropriate packages are loaded and shapefiles are read in using geopandas and xarray. The CRS of each dataset is looked at to see how the spatial data is displayed. Checking the CRS is an important step as we want to ensure the same spatial reference system is used so they are accurately overlaid on a map.\n\nimport os \nimport numpy as np \nimport matplotlib.pyplot as plt \nimport geopandas as gpd\nimport xarray as xr\n\n# Import the Eaton data \neaton_fp = os.path.join('data', 'eaton_data', 'Eaton_Perimeter_20250121.shp')\neaton = gpd.read_file(eaton_fp)\neaton.head()\n\n# Find the CRS \nprint(f\"Eaton CRS:\", eaton.crs)\n\n# Seeing if it is projected or geogaphic \nprint('Is Eaton geographic?: ', eaton.crs.is_geographic)\nprint('Is Eaton projected?: ', eaton.crs.is_projected)\n\n# Import Palisades data \npalisades_fp = os.path.join('data', 'palisades_data', 'Palisades_Perimieter_20250121.shp')\npalisades = gpd.read_file(palisades_fp)\npalisades.head()\n\n# Finding the CRS of the data \nprint(f\"Palisades CRS\", palisades.crs)\n\n# Seeing if it is projected or geographic \nprint('Is Palisades geographic?: ', palisades.crs.is_geographic)\nprint('Is Palisades projected?: ', palisades.crs.is_projected)\n\n#Importing landsat data \nlandsat = xr.open_dataset('data/landsat8-2025-02-23-palisades-eaton.nc')\nlandsat"
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html#fire-perimeter-data-exploration",
+    "href": "posts/EDS220-wildfires/index.html#fire-perimeter-data-exploration",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Fire Perimeter Data Exploration",
+    "text": "Fire Perimeter Data Exploration\neaton.head()\npalisades.head()\n# Find the CRS \nprint(f\"Eaton CRS:\", eaton.crs)\n\n# Finding the CRS of the data \nprint(f\"Palisades CRS\", palisades.crs)"
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html#satellite-imagery-data",
+    "href": "posts/EDS220-wildfires/index.html#satellite-imagery-data",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Satellite Imagery Data",
+    "text": "Satellite Imagery Data\n\nBefore visualizing the satellite data, the CRS is being looked at using rioxarray.\n\nlandsat = xr.open_dataset('data/landsat8-2025-02-23-palisades-eaton.nc')\nlandsat\nprint(landsat.rio.crs)\n\nprint(landsat.spatial_ref.crs_wkt)\nlandsat_crs = landsat.spatial_ref.crs_wkt\nlandsat = landsat.rio.write_crs(landsat_crs)\nprint(landsat.rio.crs)"
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html#true-color-imagery",
+    "href": "posts/EDS220-wildfires/index.html#true-color-imagery",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "True Color Imagery",
+    "text": "True Color Imagery\n\nRed, green, and blue landsat bands are used to create a true color composite, creating a baseline to compare the false color composite with.\n\nlandsat[['red', 'green', 'blue']].to_dataarray(dim='band').plot.imshow(\n    x = 'x', \n    y = 'y', \n    rgb = 'band',\n    robust = 'True')\n# Summing the na values in the landset bands \nnp.isnan(landsat).sum()\n\n# Replace missing values with zero \nlandsat_new = landsat.fillna(0)\n\nlandsat_new[['red', 'green', 'blue']].to_dataarray(dim = 'band').plot.imshow(\n    x = 'x', \n    y = 'y', \n    rgb = 'band',\n    robust = True)"
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html#false-color-imagery",
+    "href": "posts/EDS220-wildfires/index.html#false-color-imagery",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "False Color Imagery",
+    "text": "False Color Imagery\n\nTo highlight the areas that have been affected by the fire, a fake color composite using shortwaver infrared 2,near infrared, and red spectral b ands are used. This combiantion of bands is beneficial for this analysis as it can make the burn scars and changes in vegetation/surroundings areas more distinguishable.\n\nlandsat[['swir22', 'nir08', 'red']].to_dataarray(dim = 'band').plot.imshow(\n    x = 'x', \n    y = 'y',\n    rgb = 'band', \n    robust = True)"
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html#mapping-false-color-imagery-with-fire-boundaries",
+    "href": "posts/EDS220-wildfires/index.html#mapping-false-color-imagery-with-fire-boundaries",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Mapping False Color Imagery with Fire Boundaries",
+    "text": "Mapping False Color Imagery with Fire Boundaries\n\nThe next step is to overlay the Eaton and Palisades fireperimeter boundaries onto the satellite imagery. Each dataset is reprojected to match the CRS of the landsat raster, which helps to make sure that hte fire perimeters are accurately aligned with the satellite imagery. Different colors are used to distinguish the boundaries of each fire.\n\n# Reproject perimiters, match CRS \neaton = eaton.to_crs(landsat.rio.crs)\npalisades = palisades.to_crs(landsat.rio.crs)\n\n# match with assert \nassert landsat.rio.crs == eaton.crs\nassert landsat.rio.crs == palisades.crs\n# Plot\nfig, ax = plt.subplots()  # Create figure and axes\n\n# False imagery code \nlandsat_new[['swir22', 'nir08', 'red']].to_dataarray(dim='band').plot.imshow(\n    x = 'x',\n    y = 'y',\n    rgb = 'band', \n    ax = ax,\n    robust = True)\n\n# Perimeters for eaton and palisades \npalisades.boundary.plot(ax=ax, color='blue', linewidth=1.5)\neaton.boundary.plot(ax=ax, color='magenta', linewidth=1.5)\nax.set_title(\"False Color Imagery of the Eaton and Palisades Fire Scars\")\n\n    \n# Remove axes ticks\nax.set_xticks([])  \nax.set_yticks([])  \n\n# Remove axes labels\nax.set_xlabel(\"\")  \nax.set_ylabel(\"\")  \n\nplt.show()"
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html#interpretation",
+    "href": "posts/EDS220-wildfires/index.html#interpretation",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Interpretation",
+    "text": "Interpretation\n\nThis map displays the landsat false color composite with the geogrpahic boundaries of the eaton and palisades fires. Overlaying the perimeters makes it easier to identify each fire."
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html#part-2---land-cover-statistics",
+    "href": "posts/EDS220-wildfires/index.html#part-2---land-cover-statistics",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Part 2 - Land Cover Statistics",
+    "text": "Part 2 - Land Cover Statistics\n\nOur lesosn fromo week 8 this quarter uses datasets from the Microsoft Planetary COmputer as well as from the Eaton and Palisades fires, where we are using the shapefiles. Combining these data types together allows us to see the amount of land cover type within each boundary.\n\nThe first step is to load in the packages and data:\nimport os\n\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport matplotlib.patches as mpatches\n\nimport geopandas as gpd\nimport rioxarray as rioxr\nfrom shapely import box\n\nimport pystac_client\nimport planetary_computer\n\nfrom IPython.display import Image\nfp_labels = os.path.join('data', 'io-lulc-9-class-labels.csv')\nlabels = pd.read_csv(fp_labels)\n\neaton_bbox = list(eaton.to_crs('epsg:4326')\n                       .total_bounds\n                       )\neaton_bbox\n\n\ncatalog = pystac_client.Client.open(\n    \"https://planetarycomputer.microsoft.com/api/stac/v1\",\n    modifier=planetary_computer.sign_inplace,\n)\nsearch = catalog.search(collections=['io-lulc-annual-v02'],\n                        bbox=eaton_bbox,\n                        datetime='2023')\n\nitems = search.item_collection()\nprint(f\"Returned {len(items)} Items\")\nitems\n\nHere, the Eaton CRS is converted to EPSG:4326 and the year is selected to be 2023.\n\nThe fire boundary is clipped next. The land cover raster is much larger than that of the Eaton Fire, so clipping helps to focus on the area primarily affected by the fire.\nlulc = rioxr.open_rasterio(item.assets['data'].href).squeeze('band', drop=True)\nlulc\n\neaton_reprojected = eaton.to_crs(lulc.rio.crs)\nassert eaton_reprojected.crs == lulc.rio.crs\n\n\n# Clip land cover raster to Eaton Fire perimeter in 2 steps\nlulc_clip = lulc.rio.clip_box(*eaton_reprojected.total_bounds).rio.clip(eaton_reprojected.geometry)"
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html#visualizing-with-the-eaton-perimeter",
+    "href": "posts/EDS220-wildfires/index.html#visualizing-with-the-eaton-perimeter",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Visualizing with the Eaton Perimeter",
+    "text": "Visualizing with the Eaton Perimeter\n# Classes present in the clipped raster\npresent = labels[labels['code'].isin(np.unique(lulc_clip)) & (labels['code'] != 0)]\n\n# One legend entry per class\nlegend_entries = []\nfor color, name in zip(present['color'], present['class_label']): # zip() pairs colors and names\n    legend_entries.append(mpatches.Patch(color=color, label=name))\n\n# Map of land cover in the Eaton perimeter\nfig, ax = plt.subplots(figsize=(8, 5))\nlulc_clip.plot(ax=ax,\n               levels=list(labels['code']) + [12],\n               colors=list(labels['color']),\n               add_colorbar=False)\nax.legend(handles=legend_entries, loc='upper left', bbox_to_anchor=(1, 1))\nax.set_title('Pre-fire land cover within the Eaton Fire perimeter')\nax.axis('off')\nplt.show()\n\nThe map displayed here shows the different land cover categories in the Eaton fire perimter. Different colors represent different land cover classes, making them more distinguishable."
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html#land-cover-statistics",
+    "href": "posts/EDS220-wildfires/index.html#land-cover-statistics",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Land Cover Statistics",
+    "text": "Land Cover Statistics"
+  },
+  {
+    "objectID": "posts/EDS220-wildfires/index.html#references",
+    "href": "posts/EDS220-wildfires/index.html#references",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "References",
+    "text": "References\n\nCAL FIRE (2025). Palisades and Eaton Dissolved Fire Perimeters. ArcGIS Hub. https://hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about↩︎\nPlanetary Computer. (1982 – Present). Landsat Collection 2 (Level-2). Microsoft. 10.5066/P9OGBGM6↩︎\nCAL FIRE (2025). Palisades and Eaton Dissolved Fire Perimeters. ArcGIS Hub. https://hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about↩︎\nU.S. Census Bureau (2016). TIGER/Line Shapefiles: States (2016). U.S. Census Bureau. https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2016.html↩︎\nImpact Observatory, Microsoft, and Esri (2023). 10m Annual Land Use Land Cover (9-class) V2. Microsoft Planetary Computer. https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02↩︎"
   }
 ]

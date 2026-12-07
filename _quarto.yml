@@ -1,3 +1,4 @@
+
 project:
   type: website
   output-dir: docs
@@ -12,7 +13,7 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - text: about me
+      - text: About Me
         menu:
           - text: Pets
             href: pets.qmd
@@ -30,7 +31,6 @@ format:
     theme: lux
     css: styles.css
     toc: true
-    font: URWGothic
     page-layout: full
 
 editor: visual
