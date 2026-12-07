@@ -149,3 +149,43 @@ a:hover {
     height: 200px;
   }
 }
+
+
+
+/* =========================
+   FORCE CUSTOM THEME COLORS
+   ========================= */
+
+body,
+#quarto-content {
+  background-color: var(--pink-bg) !important;
+  color: var(--berry) !important;
+}
+
+.navbar {
+  background-color: var(--pink-light) !important;
+  border-bottom: 1px solid var(--pink-border);
+}
+
+.navbar,
+.navbar a {
+  color: var(--berry) !important;
+}
+
+.navbar a:hover {
+  color: var(--pink-accent) !important;
+}
+
+main {
+  background-color: transparent;
+}
+
+.card {
+  border-color: var(--pink-border);
+  border-radius: 16px;
+}
+
+h1, h2, h3, h4 {
+  color: var(--berry) !important;
+}
+

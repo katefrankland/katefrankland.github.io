@@ -1,18 +1,17 @@
 ---
 title: "Kate Frankland"
-
-image: media/headshot.jpg
 toc: false
 
 about:
   template: jolla
+  image: media/headshot.jpg
   image-shape: round
   image-width: 17em
-  
+
   links:
-    - text: Linkedin
+    - text: LinkedIn
       href: https://www.linkedin.com/in/kate-f-150143331/
-    - text: Github
+    - text: GitHub
       href: https://github.com/katefrankland
     - text: Email
       href: mailto:katefrankland@ucsb.edu
