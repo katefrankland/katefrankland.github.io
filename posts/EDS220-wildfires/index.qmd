@@ -12,9 +12,10 @@ format:
     code-fold: true
     code-summary: "Show Python code"
 execute:
+  enabled: true
+  echo: false
   warning: false
   message: false
-
 ---
 
 ## Introduction
@@ -37,15 +38,18 @@ For this assignment, Landsat 8 satellite data and Perimeter data for the Palisad
 
 - First, the appropriate packages are loaded and shapefiles are read in using geopandas and xarray. The CRS of each dataset is looked at to see how the spatial data is displayed. Checking the CRS is an important step as we want to ensure the same spatial reference system is used so they are accurately overlaid on a map.
 
-``` python
+```python
 import os 
 import numpy as np 
 import matplotlib.pyplot as plt 
 import geopandas as gpd
 import xarray as xr
+import rioxarray 
+```
 
+```python
 # Import the Eaton data 
-eaton_fp = os.path.join('data', 'eaton_data', 'Eaton_Perimeter_20250121.shp')
+eaton_fp = os.path.join('data', 'fire_perimeters', 'eaton', 'Eaton_Perimeter_20250121.shp')
 eaton = gpd.read_file(eaton_fp)
 eaton.head()
 
@@ -57,7 +61,7 @@ print('Is Eaton geographic?: ', eaton.crs.is_geographic)
 print('Is Eaton projected?: ', eaton.crs.is_projected)
 
 # Import Palisades data 
-palisades_fp = os.path.join('data', 'palisades_data', 'Palisades_Perimieter_20250121.shp')
+palisades_fp = os.path.join('data', 'fire_perimeters', 'palisades', 'Palisades_Perimieter_20250121.shp')
 palisades = gpd.read_file(palisades_fp)
 palisades.head()
 
@@ -69,7 +73,7 @@ print('Is Palisades geographic?: ', palisades.crs.is_geographic)
 print('Is Palisades projected?: ', palisades.crs.is_projected)
 
 #Importing landsat data 
-landsat = xr.open_dataset('data/landsat8-2025-02-23-palisades-eaton.nc')
+landsat = xr.open_dataset('data/landsat/landsat8-2025-02-23-palisades-eaton.nc')
 landsat
 ```
 
@@ -164,9 +168,60 @@ assert landsat.rio.crs == eaton.crs
 assert landsat.rio.crs == palisades.crs
 ```
 
-``` python
+```{python}
+import os 
+import numpy as np 
+import matplotlib.pyplot as plt 
+import geopandas as gpd
+import xarray as xr
+import rioxarray
+
+# Import the Eaton data 
+eaton_fp = os.path.join('data', 'fire_perimeters', 'eaton', 'Eaton_Perimeter_20250121.shp')
+eaton = gpd.read_file(eaton_fp)
+
+# Import Palisades data 
+palisades_fp = os.path.join('data', 'fire_perimeters', 'palisades', 'Palisades_Perimieter_20250121.shp')
+palisades = gpd.read_file(palisades_fp)
+
+# Importing landsat data 
+landsat = xr.open_dataset('data/landsat/landsat8-2025-02-23-palisades-eaton.nc')
+
+landsat_crs = landsat.spatial_ref.crs_wkt
+
+landsat = landsat.rio.write_crs(landsat_crs)
+
+# True color imagery
+landsat[['red', 'green', 'blue']].to_dataarray(dim='band').plot.imshow(
+    x = 'x', 
+    y = 'y', 
+    rgb = 'band',
+    robust = True)
+
+# Summing the na values in the landsat bands 
+np.isnan(landsat).sum()
+
+# Replace missing values with zero 
+landsat_new = landsat.fillna(0)
+
+landsat_new[['red', 'green', 'blue']].to_dataarray(dim = 'band').plot.imshow(
+    x = 'x', 
+    y = 'y', 
+    rgb = 'band',
+    robust = True)
+
+plt.show()
+
+# Reproject perimeters, match CRS 
+eaton = eaton.to_crs(landsat.rio.crs)
+palisades = palisades.to_crs(landsat.rio.crs)
+
+# Match with assert 
+assert landsat.rio.crs == eaton.crs
+assert landsat.rio.crs == palisades.crs
+
 # Plot
-fig, ax = plt.subplots()  # Create figure and axes
+fig, ax = plt.subplots()
 
 # False imagery code 
 landsat_new[['swir22', 'nir08', 'red']].to_dataarray(dim='band').plot.imshow(
@@ -179,19 +234,20 @@ landsat_new[['swir22', 'nir08', 'red']].to_dataarray(dim='band').plot.imshow(
 # Perimeters for eaton and palisades 
 palisades.boundary.plot(ax=ax, color='blue', linewidth=1.5)
 eaton.boundary.plot(ax=ax, color='magenta', linewidth=1.5)
+
 ax.set_title("False Color Imagery of the Eaton and Palisades Fire Scars")
 
-    
 # Remove axes ticks
 ax.set_xticks([])  
 ax.set_yticks([])  
 
 # Remove axes labels
-ax.set_xlabel("")  
-ax.set_ylabel("")  
+ax.set_xlabel('')  
+ax.set_ylabel('')  
 
 plt.show()
 ```
+
 
 ## Interpretation
 
@@ -199,7 +255,10 @@ plt.show()
 
 ## Part 2 - Land Cover Statistics
 
-- Our lesosn fromo week 8 this quarter uses datasets from the Microsoft Planetary COmputer as well as from the Eaton and Palisades fires, where we are using the shapefiles. Combining these data types together allows us to see the amount of land cover type within each boundary.
+
+
+
+- Our lesson from week 8 this quarter uses datasets from the Microsoft Planetary COmputer as well as from the Eaton and Palisades fires, where we are using the shapefiles. Combining these data types together allows us to see the amount of land cover type within each boundary.
 
 The first step is to load in the packages and data:
 
@@ -248,7 +307,7 @@ items
 
 The fire boundary is clipped next. The land cover raster is much larger than that of the Eaton Fire, so clipping helps to focus on the area primarily affected by the fire.
 
-``` python
+```python
 lulc = rioxr.open_rasterio(item.assets['data'].href).squeeze('band', drop=True)
 lulc
 
@@ -261,14 +320,59 @@ lulc_clip = lulc.rio.clip_box(*eaton_reprojected.total_bounds).rio.clip(eaton_re
 ```
 
 ## Visualizing with the Eaton Perimeter
+```{python}
+import os
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import matplotlib.patches as mpatches
+import geopandas as gpd
+import rioxarray as rioxr
+from shapely import box
+import pystac_client
+import planetary_computer
+from IPython.display import Image
 
-``` python
+fp_labels = os.path.join('data', 'io-lulc-9-class-labels.csv')
+labels = pd.read_csv(fp_labels)
+
+
+
+# Load the Eaton Fire perimeter
+eaton = gpd.read_file("data/fire_perimeters/eaton/Eaton_Perimeter_20250121.shp")
+
+eaton_bbox = list(eaton.to_crs('epsg:4326').total_bounds)
+eaton_bbox
+
+catalog = pystac_client.Client.open(
+    "https://planetarycomputer.microsoft.com/api/stac/v1",
+    modifier=planetary_computer.sign_inplace,
+)
+
+search = catalog.search(collections=['io-lulc-annual-v02'],
+                        bbox=eaton_bbox,
+                        datetime='2023')
+
+items = search.item_collection()
+
+print(f"Returned {len(items)} Items")
+
+item = items[0]
+
+lulc = rioxr.open_rasterio(item.assets['data'].href).squeeze('band', drop=True)
+
+eaton_reprojected = eaton.to_crs(lulc.rio.crs)
+assert eaton_reprojected.crs == lulc.rio.crs
+
+# Clip land cover raster to Eaton Fire perimeter in 2 steps
+lulc_clip = lulc.rio.clip_box(*eaton_reprojected.total_bounds).rio.clip(eaton_reprojected.geometry)
+
 # Classes present in the clipped raster
 present = labels[labels['code'].isin(np.unique(lulc_clip)) & (labels['code'] != 0)]
 
 # One legend entry per class
 legend_entries = []
-for color, name in zip(present['color'], present['class_label']): # zip() pairs colors and names
+for color, name in zip(present['color'], present['class_label']):
     legend_entries.append(mpatches.Patch(color=color, label=name))
 
 # Map of land cover in the Eaton perimeter
@@ -283,9 +387,8 @@ ax.axis('off')
 plt.show()
 ```
 
-- The map displayed here shows the different land cover categories in the Eaton fire perimter. Different colors represent different land cover classes, making them more distinguishable.
 
-## Land Cover Statistics
+- The map displayed here shows the different land cover categories in the Eaton fire perimter. Different colors represent different land cover classes, making them more distinguishable.
 
 ## References
 

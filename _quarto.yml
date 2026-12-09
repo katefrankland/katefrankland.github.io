@@ -23,8 +23,6 @@ website:
         text: Projects
       - href: blog.qmd
         text: Blog
-      - href: resume.qmd
-        text: Resume
 
 format:
   html:
@@ -34,3 +32,10 @@ format:
     page-layout: full
 
 editor: visual
+
+
+execute:
+  enabled: true
+  echo: false
+  warning: false
+  message: false
