@@ -116,7 +116,7 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "On this page, you will find a selection of my past coursework from geography and environmental studies classes.\n\n \n\nGEOG 176C – Mapping Nitrate Contamination in Fresno County\n\n\n\nThis final project for Geography 176C is a spatial analysis of nitrate contamination in Fresno County domestic wells. This project applies kriging, spatial joins, and hot spot analysis to examine environmental justice concerns in relation to cropland proximity.\n\n\n\n\n\nGEOG 176B – Transportation Planning for the Olympics\n\n\n\nThis final project for my Geography 176B course focused on Los Angeles’ transportation system, and if it is capable to handle the incoming population flux for the 2028 Olympics.\n\n\n\n \n\nES 40 – Tidepooling Field Guide\n\n\n\nAn illustrated guide to tidepooling near UCSB, created for my ES 40 course. The guide highlights species identification and how to properly tidepool!\n\n\n\n\n\nENVS 193DS – Affective Data Visualization\n\n\n\nUsing personal data analyzing running mileage, sleep, and caloric intake patterns."
+    "text": "On this page, you will find a selection of my past coursework from geography and environmental studies classes.\n\n \n\nGEOG 176C – Mapping Nitrate Contamination in Fresno County\n\n\n\nThis final project for Geography 176C is a spatial analysis of nitrate contamination in Fresno County domestic wells. This project applies kriging, spatial joins, and hot spot analysis to examine environmental justice concerns in relation to cropland proximity.\n\n\n\n\n\nGEOG 176B – Transportation Planning for the Olympics\n\n\n\nThis final project for my Geography 176B course focused on Los Angeles’ transportation system, and if it is capable of handling the incoming population flux for the 2028 Olympics.\n\n\n\n \n\nES 40 – Tidepooling Field Guide\n\n\n\nAn illustrated guide to tidepooling near UCSB, created for my ES 40 course. The guide highlights species identification and how to properly tidepool!\n\n\n\n\n\nENVS 193DS – Affective Data Visualization\n\n\n\nUsing personal data analyzing running mileage, sleep, and caloric intake patterns."
   },
   {
     "objectID": "resume.html",
@@ -130,14 +130,14 @@
     "href": "posts/EDS220-wildfires/index.html",
     "title": "Mapping the Eaton and Palisades Fires",
     "section": "",
-    "text": "The Eaton and Palisades Fires occurred in Los Angeles County in January 2025, causing extensive damage to residential communities, natural landscapes, and surrounding ecosystems. These fires highlighted the importance of understanding wildfire impacts from both environmental and social perspectives.\nIn this analysis, I use Landsat 8 satellite imagery and fire perimeter data to examine the areas affected by the Eaton and Palisades Fires. Specifically, I create false-color imagery and overlay the fire perimeter boundaries to visualize the locations of burn scars. This approach is useful because infrared bands can help distinguish burned areas and changes in vegetation more clearly than standard true-color imagery.\nHighlights: - Using xarray and rioxarray tools to explore data and restore the CRS. - Exploring false color imagery using infrared bands to see where burn scars are present. - Reprojecting both fire perimeters to match the raster CRS and then overlaying them to the false color image."
+    "text": "GitHub Repository GitHub link"
   },
   {
     "objectID": "posts/EDS220-wildfires/index.html#introduction",
     "href": "posts/EDS220-wildfires/index.html#introduction",
     "title": "Mapping the Eaton and Palisades Fires",
-    "section": "",
-    "text": "The Eaton and Palisades Fires occurred in Los Angeles County in January 2025, causing extensive damage to residential communities, natural landscapes, and surrounding ecosystems. These fires highlighted the importance of understanding wildfire impacts from both environmental and social perspectives.\nIn this analysis, I use Landsat 8 satellite imagery and fire perimeter data to examine the areas affected by the Eaton and Palisades Fires. Specifically, I create false-color imagery and overlay the fire perimeter boundaries to visualize the locations of burn scars. This approach is useful because infrared bands can help distinguish burned areas and changes in vegetation more clearly than standard true-color imagery.\nHighlights: - Using xarray and rioxarray tools to explore data and restore the CRS. - Exploring false color imagery using infrared bands to see where burn scars are present. - Reprojecting both fire perimeters to match the raster CRS and then overlaying them to the false color image."
+    "section": "Introduction",
+    "text": "Introduction\nThe Eaton and Palisades Fires occurred in Los Angeles County in January 2025, causing extensive damage to residential communities, natural landscapes, and surrounding ecosystems. These fires highlighted the importance of understanding wildfire impacts from both environmental and social perspectives.\nIn this analysis, I use Landsat 8 satellite imagery and fire perimeter data to examine the areas affected by the Eaton and Palisades Fires. Specifically, I create false-color imagery and overlay the fire perimeter boundaries to visualize the locations of burn scars. This approach is useful because infrared bands can help distinguish burned areas and changes in vegetation more clearly than standard true-color imagery.\nHighlights:\n\nUsing xarray and rioxarray tools to explore data and restore the CRS.\nExploring false color imagery using infrared bands to see where burn scars are present.\nReprojecting both fire perimeters to match the raster CRS and then overlaying them to the false color image."
   },
   {
     "objectID": "posts/EDS220-wildfires/index.html#data",
@@ -151,7 +151,7 @@
     "href": "posts/EDS220-wildfires/index.html#eaton-and-palisades-fire-scars-with-false-color-visualization",
     "title": "Mapping the Eaton and Palisades Fires",
     "section": "Eaton and Palisades Fire Scars with False Color Visualization",
-    "text": "Eaton and Palisades Fire Scars with False Color Visualization\n\nFirst, the appropriate packages are loaded and shapefiles are read in using geopandas and xarray. The CRS of each dataset is looked at to see how the spatial data is displayed. Checking the CRS is an important step as we want to ensure the same spatial reference system is used so they are accurately overlaid on a map.\n\nimport os \nimport numpy as np \nimport matplotlib.pyplot as plt \nimport geopandas as gpd\nimport xarray as xr\n\n# Import the Eaton data \neaton_fp = os.path.join('data', 'eaton_data', 'Eaton_Perimeter_20250121.shp')\neaton = gpd.read_file(eaton_fp)\neaton.head()\n\n# Find the CRS \nprint(f\"Eaton CRS:\", eaton.crs)\n\n# Seeing if it is projected or geogaphic \nprint('Is Eaton geographic?: ', eaton.crs.is_geographic)\nprint('Is Eaton projected?: ', eaton.crs.is_projected)\n\n# Import Palisades data \npalisades_fp = os.path.join('data', 'palisades_data', 'Palisades_Perimieter_20250121.shp')\npalisades = gpd.read_file(palisades_fp)\npalisades.head()\n\n# Finding the CRS of the data \nprint(f\"Palisades CRS\", palisades.crs)\n\n# Seeing if it is projected or geographic \nprint('Is Palisades geographic?: ', palisades.crs.is_geographic)\nprint('Is Palisades projected?: ', palisades.crs.is_projected)\n\n#Importing landsat data \nlandsat = xr.open_dataset('data/landsat8-2025-02-23-palisades-eaton.nc')\nlandsat"
+    "text": "Eaton and Palisades Fire Scars with False Color Visualization\nFirst, the appropriate packages are loaded and shapefiles are read in using geopandas and xarray. The CRS of each dataset is looked at to see how the spatial data is displayed. Checking the CRS is an important step as we want to ensure the same spatial reference system is used so they are accurately overlaid on a map.\nimport os \nimport numpy as np \nimport matplotlib.pyplot as plt \nimport geopandas as gpd\nimport xarray as xr\nimport rioxarray \n# Import the Eaton data \neaton_fp = os.path.join('data', 'fire_perimeters', 'eaton', 'Eaton_Perimeter_20250121.shp')\neaton = gpd.read_file(eaton_fp)\neaton.head()\n\n# Find the CRS \nprint(f\"Eaton CRS:\", eaton.crs)\n\n# Seeing if it is projected or geogaphic \nprint('Is Eaton geographic?: ', eaton.crs.is_geographic)\nprint('Is Eaton projected?: ', eaton.crs.is_projected)\n\n# Import Palisades data \npalisades_fp = os.path.join('data', 'fire_perimeters', 'palisades', 'Palisades_Perimieter_20250121.shp')\npalisades = gpd.read_file(palisades_fp)\npalisades.head()\n\n# Finding the CRS of the data \nprint(f\"Palisades CRS\", palisades.crs)\n\n# Seeing if it is projected or geographic \nprint('Is Palisades geographic?: ', palisades.crs.is_geographic)\nprint('Is Palisades projected?: ', palisades.crs.is_projected)\n\n#Importing landsat data \nlandsat = xr.open_dataset('data/landsat/landsat8-2025-02-23-palisades-eaton.nc')\nlandsat"
   },
   {
     "objectID": "posts/EDS220-wildfires/index.html#fire-perimeter-data-exploration",
@@ -165,56 +165,42 @@
     "href": "posts/EDS220-wildfires/index.html#satellite-imagery-data",
     "title": "Mapping the Eaton and Palisades Fires",
     "section": "Satellite Imagery Data",
-    "text": "Satellite Imagery Data\n\nBefore visualizing the satellite data, the CRS is being looked at using rioxarray.\n\nlandsat = xr.open_dataset('data/landsat8-2025-02-23-palisades-eaton.nc')\nlandsat\nprint(landsat.rio.crs)\n\nprint(landsat.spatial_ref.crs_wkt)\nlandsat_crs = landsat.spatial_ref.crs_wkt\nlandsat = landsat.rio.write_crs(landsat_crs)\nprint(landsat.rio.crs)"
+    "text": "Satellite Imagery Data\nBefore visualizing the satellite data, the CRS is being looked at using rioxarray.\nlandsat = xr.open_dataset('data/landsat8-2025-02-23-palisades-eaton.nc')\nlandsat\nprint(landsat.rio.crs)\n\nprint(landsat.spatial_ref.crs_wkt)\nlandsat_crs = landsat.spatial_ref.crs_wkt\nlandsat = landsat.rio.write_crs(landsat_crs)\nprint(landsat.rio.crs)"
   },
   {
     "objectID": "posts/EDS220-wildfires/index.html#true-color-imagery",
     "href": "posts/EDS220-wildfires/index.html#true-color-imagery",
     "title": "Mapping the Eaton and Palisades Fires",
     "section": "True Color Imagery",
-    "text": "True Color Imagery\n\nRed, green, and blue landsat bands are used to create a true color composite, creating a baseline to compare the false color composite with.\n\nlandsat[['red', 'green', 'blue']].to_dataarray(dim='band').plot.imshow(\n    x = 'x', \n    y = 'y', \n    rgb = 'band',\n    robust = 'True')\n# Summing the na values in the landset bands \nnp.isnan(landsat).sum()\n\n# Replace missing values with zero \nlandsat_new = landsat.fillna(0)\n\nlandsat_new[['red', 'green', 'blue']].to_dataarray(dim = 'band').plot.imshow(\n    x = 'x', \n    y = 'y', \n    rgb = 'band',\n    robust = True)"
+    "text": "True Color Imagery\nRed, green, and blue landsat bands are used to create a true color composite, creating a baseline to compare the false color composite with.\nlandsat[['red', 'green', 'blue']].to_dataarray(dim='band').plot.imshow(\n    x = 'x', \n    y = 'y', \n    rgb = 'band',\n    robust = 'True')\n# Summing the na values in the landset bands \nnp.isnan(landsat).sum()\n\n# Replace missing values with zero \nlandsat_new = landsat.fillna(0)\n\nlandsat_new[['red', 'green', 'blue']].to_dataarray(dim = 'band').plot.imshow(\n    x = 'x', \n    y = 'y', \n    rgb = 'band',\n    robust = True)"
   },
   {
     "objectID": "posts/EDS220-wildfires/index.html#false-color-imagery",
     "href": "posts/EDS220-wildfires/index.html#false-color-imagery",
     "title": "Mapping the Eaton and Palisades Fires",
     "section": "False Color Imagery",
-    "text": "False Color Imagery\n\nTo highlight the areas that have been affected by the fire, a fake color composite using shortwaver infrared 2,near infrared, and red spectral b ands are used. This combiantion of bands is beneficial for this analysis as it can make the burn scars and changes in vegetation/surroundings areas more distinguishable.\n\nlandsat[['swir22', 'nir08', 'red']].to_dataarray(dim = 'band').plot.imshow(\n    x = 'x', \n    y = 'y',\n    rgb = 'band', \n    robust = True)"
+    "text": "False Color Imagery\nTo highlight the areas that have been affected by the fire, a fake color composite using shortwaver infrared 2,near infrared, and red spectral b ands are used. This combiantion of bands is beneficial for this analysis as it can make the burn scars and changes in vegetation/surroundings areas more distinguishable.\nlandsat[['swir22', 'nir08', 'red']].to_dataarray(dim = 'band').plot.imshow(\n    x = 'x', \n    y = 'y',\n    rgb = 'band', \n    robust = True)"
   },
   {
     "objectID": "posts/EDS220-wildfires/index.html#mapping-false-color-imagery-with-fire-boundaries",
     "href": "posts/EDS220-wildfires/index.html#mapping-false-color-imagery-with-fire-boundaries",
     "title": "Mapping the Eaton and Palisades Fires",
     "section": "Mapping False Color Imagery with Fire Boundaries",
-    "text": "Mapping False Color Imagery with Fire Boundaries\n\nThe next step is to overlay the Eaton and Palisades fireperimeter boundaries onto the satellite imagery. Each dataset is reprojected to match the CRS of the landsat raster, which helps to make sure that hte fire perimeters are accurately aligned with the satellite imagery. Different colors are used to distinguish the boundaries of each fire.\n\n# Reproject perimiters, match CRS \neaton = eaton.to_crs(landsat.rio.crs)\npalisades = palisades.to_crs(landsat.rio.crs)\n\n# match with assert \nassert landsat.rio.crs == eaton.crs\nassert landsat.rio.crs == palisades.crs\n# Plot\nfig, ax = plt.subplots()  # Create figure and axes\n\n# False imagery code \nlandsat_new[['swir22', 'nir08', 'red']].to_dataarray(dim='band').plot.imshow(\n    x = 'x',\n    y = 'y',\n    rgb = 'band', \n    ax = ax,\n    robust = True)\n\n# Perimeters for eaton and palisades \npalisades.boundary.plot(ax=ax, color='blue', linewidth=1.5)\neaton.boundary.plot(ax=ax, color='magenta', linewidth=1.5)\nax.set_title(\"False Color Imagery of the Eaton and Palisades Fire Scars\")\n\n    \n# Remove axes ticks\nax.set_xticks([])  \nax.set_yticks([])  \n\n# Remove axes labels\nax.set_xlabel(\"\")  \nax.set_ylabel(\"\")  \n\nplt.show()"
+    "text": "Mapping False Color Imagery with Fire Boundaries\nThe next step is to overlay the Eaton and Palisades fireperimeter boundaries onto the satellite imagery. Each dataset is reprojected to match the CRS of the landsat raster, which helps to make sure that hte fire perimeters are accurately aligned with the satellite imagery. Different colors are used to distinguish the boundaries of each fire.\n# Reproject perimiters, match CRS \neaton = eaton.to_crs(landsat.rio.crs)\npalisades = palisades.to_crs(landsat.rio.crs)\n\n# match with assert \nassert landsat.rio.crs == eaton.crs\nassert landsat.rio.crs == palisades.crs"
   },
   {
     "objectID": "posts/EDS220-wildfires/index.html#interpretation",
     "href": "posts/EDS220-wildfires/index.html#interpretation",
     "title": "Mapping the Eaton and Palisades Fires",
     "section": "Interpretation",
-    "text": "Interpretation\n\nThis map displays the landsat false color composite with the geogrpahic boundaries of the eaton and palisades fires. Overlaying the perimeters makes it easier to identify each fire."
+    "text": "Interpretation\nThis map displays the landsat false color composite with the geogrpahic boundaries of the eaton and palisades fires. Overlaying the perimeters makes it easier to identify each fire."
   },
   {
     "objectID": "posts/EDS220-wildfires/index.html#part-2---land-cover-statistics",
     "href": "posts/EDS220-wildfires/index.html#part-2---land-cover-statistics",
     "title": "Mapping the Eaton and Palisades Fires",
     "section": "Part 2 - Land Cover Statistics",
-    "text": "Part 2 - Land Cover Statistics\n\nOur lesosn fromo week 8 this quarter uses datasets from the Microsoft Planetary COmputer as well as from the Eaton and Palisades fires, where we are using the shapefiles. Combining these data types together allows us to see the amount of land cover type within each boundary.\n\nThe first step is to load in the packages and data:\nimport os\n\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport matplotlib.patches as mpatches\n\nimport geopandas as gpd\nimport rioxarray as rioxr\nfrom shapely import box\n\nimport pystac_client\nimport planetary_computer\n\nfrom IPython.display import Image\nfp_labels = os.path.join('data', 'io-lulc-9-class-labels.csv')\nlabels = pd.read_csv(fp_labels)\n\neaton_bbox = list(eaton.to_crs('epsg:4326')\n                       .total_bounds\n                       )\neaton_bbox\n\n\ncatalog = pystac_client.Client.open(\n    \"https://planetarycomputer.microsoft.com/api/stac/v1\",\n    modifier=planetary_computer.sign_inplace,\n)\nsearch = catalog.search(collections=['io-lulc-annual-v02'],\n                        bbox=eaton_bbox,\n                        datetime='2023')\n\nitems = search.item_collection()\nprint(f\"Returned {len(items)} Items\")\nitems\n\nHere, the Eaton CRS is converted to EPSG:4326 and the year is selected to be 2023.\n\nThe fire boundary is clipped next. The land cover raster is much larger than that of the Eaton Fire, so clipping helps to focus on the area primarily affected by the fire.\nlulc = rioxr.open_rasterio(item.assets['data'].href).squeeze('band', drop=True)\nlulc\n\neaton_reprojected = eaton.to_crs(lulc.rio.crs)\nassert eaton_reprojected.crs == lulc.rio.crs\n\n\n# Clip land cover raster to Eaton Fire perimeter in 2 steps\nlulc_clip = lulc.rio.clip_box(*eaton_reprojected.total_bounds).rio.clip(eaton_reprojected.geometry)"
-  },
-  {
-    "objectID": "posts/EDS220-wildfires/index.html#visualizing-with-the-eaton-perimeter",
-    "href": "posts/EDS220-wildfires/index.html#visualizing-with-the-eaton-perimeter",
-    "title": "Mapping the Eaton and Palisades Fires",
-    "section": "Visualizing with the Eaton Perimeter",
-    "text": "Visualizing with the Eaton Perimeter\n# Classes present in the clipped raster\npresent = labels[labels['code'].isin(np.unique(lulc_clip)) & (labels['code'] != 0)]\n\n# One legend entry per class\nlegend_entries = []\nfor color, name in zip(present['color'], present['class_label']): # zip() pairs colors and names\n    legend_entries.append(mpatches.Patch(color=color, label=name))\n\n# Map of land cover in the Eaton perimeter\nfig, ax = plt.subplots(figsize=(8, 5))\nlulc_clip.plot(ax=ax,\n               levels=list(labels['code']) + [12],\n               colors=list(labels['color']),\n               add_colorbar=False)\nax.legend(handles=legend_entries, loc='upper left', bbox_to_anchor=(1, 1))\nax.set_title('Pre-fire land cover within the Eaton Fire perimeter')\nax.axis('off')\nplt.show()\n\nThe map displayed here shows the different land cover categories in the Eaton fire perimter. Different colors represent different land cover classes, making them more distinguishable."
-  },
-  {
-    "objectID": "posts/EDS220-wildfires/index.html#land-cover-statistics",
-    "href": "posts/EDS220-wildfires/index.html#land-cover-statistics",
-    "title": "Mapping the Eaton and Palisades Fires",
-    "section": "Land Cover Statistics",
-    "text": "Land Cover Statistics"
+    "text": "Part 2 - Land Cover Statistics\nOur lesson from week 8 this quarter uses datasets from the Microsoft Planetary COmputer as well as from the Eaton and Palisades fires, where we are using the shapefiles. Combining these data types together allows us to see the amount of land cover type within each boundary.\nThe first step is to load in the packages and data:\nimport os\n\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport matplotlib.patches as mpatches\n\nimport geopandas as gpd\nimport rioxarray as rioxr\nfrom shapely import box\n\nimport pystac_client\nimport planetary_computer\n\nfrom IPython.display import Image\nfp_labels = os.path.join('data', 'io-lulc-9-class-labels.csv')\nlabels = pd.read_csv(fp_labels)\n\neaton_bbox = list(eaton.to_crs('epsg:4326')\n                       .total_bounds\n                       )\neaton_bbox\n\n\ncatalog = pystac_client.Client.open(\n    \"https://planetarycomputer.microsoft.com/api/stac/v1\",\n    modifier=planetary_computer.sign_inplace,\n)\nsearch = catalog.search(collections=['io-lulc-annual-v02'],\n                        bbox=eaton_bbox,\n                        datetime='2023')\n\nitems = search.item_collection()\nprint(f\"Returned {len(items)} Items\")\nitems\n\nHere, the Eaton CRS is converted to EPSG:4326 and the year is selected to be 2023.\n\nlulc = rioxr.open_rasterio(item.assets['data'].href).squeeze('band', drop=True)\nlulc\n\neaton_reprojected = eaton.to_crs(lulc.rio.crs)\nassert eaton_reprojected.crs == lulc.rio.crs\n\nlulc_clip = lulc.rio.clip_box(*eaton_reprojected.total_bounds).rio.clip(eaton_reprojected.geometry)\n\n\nReturned 2 Items\n\n\n\n\n\n\n\n\n\n\nThe map displayed here shows the different land cover categories in the Eaton fire perimter. Different colors represent different land cover classes, making them more distinguishable."
   },
   {
     "objectID": "posts/EDS220-wildfires/index.html#references",
@@ -222,5 +208,26 @@
     "title": "Mapping the Eaton and Palisades Fires",
     "section": "References",
     "text": "References\n\nCAL FIRE (2025). Palisades and Eaton Dissolved Fire Perimeters. ArcGIS Hub. https://hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about↩︎\nPlanetary Computer. (1982 – Present). Landsat Collection 2 (Level-2). Microsoft. 10.5066/P9OGBGM6↩︎\nCAL FIRE (2025). Palisades and Eaton Dissolved Fire Perimeters. ArcGIS Hub. https://hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about↩︎\nU.S. Census Bureau (2016). TIGER/Line Shapefiles: States (2016). U.S. Census Bureau. https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2016.html↩︎\nImpact Observatory, Microsoft, and Esri (2023). 10m Annual Land Use Land Cover (9-class) V2. Microsoft Planetary Computer. https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02↩︎"
+  },
+  {
+    "objectID": "project page files/GEOG176C_Project.html",
+    "href": "project page files/GEOG176C_Project.html",
+    "title": "Geography 176C Project",
+    "section": "",
+    "text": "This project was completed for Geography 176C and explores nitrate contamination in Fresno County, California. Using GIS, I examined how proximity to almond and grape crops relates to groundwater contamination.\n\n\n\nGIS Poster\n\n\n📄 View Full Poster (JPG)"
+  },
+  {
+    "objectID": "project page files/GEOG176B_Project.html",
+    "href": "project page files/GEOG176B_Project.html",
+    "title": "GEOG176B Final Project",
+    "section": "",
+    "text": "In this group project, we analyzed how Los Angeles’ transportation systems are equipped to meet the demands of the upcoming Olympics, with a focus on current infrastructure capacity and the populations it is designed to serve. \n📄 View Presentation Slides (PDF)"
+  },
+  {
+    "objectID": "project page files/tidepooling.html",
+    "href": "project page files/tidepooling.html",
+    "title": "Tidepooling Field Guide",
+    "section": "",
+    "text": "This guide was created for my ES40 course to document and share species observations during tidepool explorations around UCSB.\n\n\n\nTidepooling Guide Cover\n\n\n\n\n📄 View Printable PDF"
   }
 ]

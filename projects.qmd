@@ -1,7 +1,6 @@
 ---
 title: "Projects"
 format: html
-css: style.css
 page-layout: article
 description: "A few of my past course assignments and projects"
 toc: true
@@ -10,7 +9,7 @@ toc: true
 On this page, you will find a selection of my past coursework from geography and environmental studies classes.
 
 ::: project-card
-<a href="GEOG176C_Project.qmd"> <img src="projectmedia/GEOG176C_poster.jpg" alt="Mapping Nitrate Contamination in Fresno County" width="100%"/>
+<a href="project%20page%20files/GEOG176C_Project.qmd"> <img src="projectmedia/GEOG176C_poster.jpg" alt="Mapping Nitrate Contamination in Fresno County" width="100%"/>
 
 <h3>GEOG 176C – Mapping Nitrate Contamination in Fresno County</h3>
 
@@ -20,17 +19,17 @@ On this page, you will find a selection of my past coursework from geography and
 :::
 
 ::: project-card
-<a href="GEOG176B_Project.qmd">
+<a href="project%20page%20files/GEOG176B_Project.qmd">
 
 <h3>GEOG 176B – Transportation Planning for the Olympics</h3>
 
 </a>
 
-<p>This final project for my Geography 176B course focused on Los Angeles’ transportation system, and if it is capable to handle the incoming population flux for the 2028 Olympics.</p>
+<p>This final project for my Geography 176B course focused on Los Angeles’ transportation system, and if it is capable of handling the incoming population flux for the 2028 Olympics.</p>
 :::
 
 ::: project-card
-<a href="tidepooling.qmd"> <img src="projectmedia/tidepooling.png" alt="ES 40 Tidepooling Field Guide" width="100%"/>
+<a href="project%20page%20files/tidepooling.qmd"> <img src="projectmedia/tidepooling.png" alt="ES 40 Tidepooling Field Guide" width="100%"/>
 
 <h3>ES 40 – Tidepooling Field Guide</h3>
 
@@ -40,7 +39,7 @@ On this page, you will find a selection of my past coursework from geography and
 :::
 
 ::: project-card
-<a href="ENVS193DS.qmd">
+<a href="project%20page%20files/ENVS193DS.html">
 
 <h3>ENVS 193DS – Affective Data Visualization</h3>
 
