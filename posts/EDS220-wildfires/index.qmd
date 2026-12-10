@@ -12,13 +12,17 @@ format:
     code-fold: true
     code-summary: "Show Python code"
 execute:
-  enabled: true
   echo: false
   warning: false
   message: false
 ---
 
-**GitHub Repository**  [GitHub link](https://github.com/katefrankland/katefrankland.github.io.git)
+**GitHub Repository**  [View the project repository](https://github.com/katefrankland/katefrankland.github.io.git)
+
+
+![Palisades Fire](https://cdn.theatlantic.com/thumbor/6zlCsh3ycOGX2V8QlUR1YplF4vY=/1200x800/media/img/photo/2025/01/la-fires-tk/a02_G-2192311233/original.jpg){#fig-palisades-fire width = "40%"}
+- Image source: The Atlantic, photographed by Hans Gutknecht
+ 
 
 ## Introduction
 
@@ -28,21 +32,23 @@ In this analysis, I use Landsat 8 satellite imagery and fire perimeter data to e
 
 **Highlights:** 
 
-- Using xarray and rioxarray tools to explore data and restore the CRS. 
+- Using `xarray` and `rioxarray` tools to explore satellite data and assign its coordinate reference system (CRS). 
 - Exploring false color imagery using infrared bands to see where burn scars are present. 
 - Reprojecting both fire perimeters to match the raster CRS and then overlaying them to the false color image.
+- Explore pre-fire land cover classes within the Eaton Fire perimeter
 
 ## Data
 
-For this assignment, Landsat 8 satellite data and Perimeter data for the Palisades and Eaton fires are being used.
+For this assignment, landsat 8 satellite data and Perimeter data for the Palisades and Eaton fires are being used.
 
-(1) The Landsat 8 satellite data was provided in a Google Drive link for the purpose of this assignment, but was originally sourced from the Microsoft Planetary Computer data catalog. This data uses five different bands, and is focused on the Los Angeles County area for the visualization.
+(1) **landsat 8 satellite imagery:** The landsat 8 satellite data was provided in a Google Drive link for the purpose of this assignment, but was originally sourced from the Microsoft Planetary Computer data catalog. This data uses five different bands, and is focused on the Los Angeles County area for the visualization.
 
-(2) The Palisades and Eaton fire perimeter data is sourced from ArcGIS, providing boundary information. These are vector datasets that show the geographic boundaries of each fire.
+(2) **Fire perimeter data:**The Palisades and Eaton fire perimeter data is sourced from ArcGIS, providing boundary information. These are vector datasets that show the geographic boundaries of each fire.
 
 ## Eaton and Palisades Fire Scars with False Color Visualization
 
-First, the appropriate packages are loaded and shapefiles are read in using geopandas and xarray. The CRS of each dataset is looked at to see how the spatial data is displayed. Checking the CRS is an important step as we want to ensure the same spatial reference system is used so they are accurately overlaid on a map.
+First, the  appropriate Python packages are loaded and the fire perimter shapefiles are read in. 
+The CRS of each dataset is looked at to see how the spatial data is displayed. Checking the CRS is an important step as we want to ensure the same spatial reference system is used so they are accurately overlaid on a map.
 
 ```python
 import os 
@@ -55,9 +61,9 @@ import rioxarray
 
 ```python
 # Import the Eaton data 
-eaton_fp = os.path.join('data', 'fire_perimeters', 'eaton', 'Eaton_Perimeter_20250121.shp')
+eaton_fp = os.path.join('data', 'fire_perimeters',
+ 'eaton', 'Eaton_Perimeter_20250121.shp')
 eaton = gpd.read_file(eaton_fp)
-eaton.head()
 
 # Find the CRS 
 print(f"Eaton CRS:", eaton.crs)
@@ -67,7 +73,8 @@ print('Is Eaton geographic?: ', eaton.crs.is_geographic)
 print('Is Eaton projected?: ', eaton.crs.is_projected)
 
 # Import Palisades data 
-palisades_fp = os.path.join('data', 'fire_perimeters', 'palisades', 'Palisades_Perimieter_20250121.shp')
+palisades_fp = os.path.join('data', 'fire_perimeters', 
+'palisades', 'Palisades_Perimieter_20250121.shp')
 palisades = gpd.read_file(palisades_fp)
 palisades.head()
 
@@ -180,7 +187,7 @@ import numpy as np
 import matplotlib.pyplot as plt 
 import geopandas as gpd
 import xarray as xr
-import rioxarray
+import rioxarray as rioxr
 
 # Import the Eaton data 
 eaton_fp = os.path.join('data', 'fire_perimeters', 'eaton', 'Eaton_Perimeter_20250121.shp')
@@ -265,33 +272,21 @@ Our lesson from week 8 this quarter uses datasets from the Microsoft Planetary C
 
 The first step is to load in the packages and data:
 
-``` python
-import os
-
-import numpy as np
+```python
 import pandas as pd
-import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
-
-import geopandas as gpd
-import rioxarray as rioxr
-from shapely import box
-
 import pystac_client
 import planetary_computer
 
-from IPython.display import Image
-```
-
-``` python
 fp_labels = os.path.join('data', 'io-lulc-9-class-labels.csv')
 labels = pd.read_csv(fp_labels)
+```
 
+```python
 eaton_bbox = list(eaton.to_crs('epsg:4326')
                        .total_bounds
                        )
 eaton_bbox
-
 
 catalog = pystac_client.Client.open(
     "https://planetarycomputer.microsoft.com/api/stac/v1",
@@ -317,18 +312,13 @@ assert eaton_reprojected.crs == lulc.rio.crs
 
 lulc_clip = lulc.rio.clip_box(*eaton_reprojected.total_bounds).rio.clip(eaton_reprojected.geometry)
 ```
+
+## Mapping the land cover classes 
 ```{python}
-import os
-import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
-import geopandas as gpd
-import rioxarray as rioxr
-from shapely import box
 import pystac_client
 import planetary_computer
-from IPython.display import Image
 
 fp_labels = os.path.join('data', 'io-lulc-9-class-labels.csv')
 labels = pd.read_csv(fp_labels)
@@ -396,3 +386,5 @@ plt.show()
 - U.S. Census Bureau (2016). TIGER/Line Shapefiles: States (2016). U.S. Census Bureau. https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2016.html↩︎
 
 - Impact Observatory, Microsoft, and Esri (2023). 10m Annual Land Use Land Cover (9-class) V2. Microsoft Planetary Computer. https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02↩︎
+
+- Taylor, A. (2025, January 8). *Photos: The Palisades Fire Scorches Parts of Los Angeles*. The Atlantic. https://www.theatlantic.com/photo/2025/01/photos-palisades-fire-los-angeles-california/681241/
