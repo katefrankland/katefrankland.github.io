@@ -34,8 +34,11 @@ format:
 editor: visual
 
 
+
+
 execute:
   enabled: true
   echo: false
   warning: false
   message: false
+  freeze: auto
