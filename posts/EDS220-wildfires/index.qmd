@@ -9,98 +9,106 @@ jupyter: python3
 format:
   html:
     toc: true
+    toc-location: right
     code-fold: true
     code-summary: "Show Python code"
+    fig-align: left
+    page-layout: full
+    body-classes: blog-post
 execute:
-  echo: false
+  echo: true
   warning: false
   message: false
 ---
 
-**GitHub Repository**  [View the project repository](https://github.com/katefrankland/katefrankland.github.io.git)
-
-
-![Palisades Fire](https://cdn.theatlantic.com/thumbor/6zlCsh3ycOGX2V8QlUR1YplF4vY=/1200x800/media/img/photo/2025/01/la-fires-tk/a02_G-2192311233/original.jpg){#fig-palisades-fire width = "40%"}
-- Image source: The Atlantic, photographed by Hans Gutknecht
- 
+![Palisades Fire. Image source: The Atlantic, photographed by Hans Gutknecht.](images/la_wildfires.jpg){width="50%" fig-align="left"}
 
 ## Introduction
 
-The Eaton and Palisades Fires occurred in Los Angeles County in January 2025, causing extensive damage to residential communities, natural landscapes, and surrounding ecosystems. These fires highlighted the importance of understanding wildfire impacts from both environmental and social perspectives.
+The Eaton and Palisades Fires occurred in Los Angeles County in January 2025, causing extensive damage to residential communities, natural landscapes, and surrounding ecosystems. In the Eaton fire, 14,021 acres were burned with 9,414 strucutres destroyed, and in the Palisades fire, 23,448 acres were burned with 6,837 structures destroyed (LA County, 2026). These fires highlighted the importance of understanding wildfire impacts from both environmental and social perspectives.
 
-In this analysis, I use Landsat 8 satellite imagery and fire perimeter data to examine the areas affected by the Eaton and Palisades Fires. Specifically, I create false-color imagery and overlay the fire perimeter boundaries to visualize the locations of burn scars. This approach is useful because infrared bands can help distinguish burned areas and changes in vegetation more clearly than standard true-color imagery.
+In this analysis, I use Landsat 8 satellite imagery and fire perimeter data to examine the areas affected by the Eaton and Palisades Fires. Specifically, I create false color imagery and overlay the fire perimeter boundaries to visualize the locations of burn scars. This approach helps because infrared bands can help distinguish burned areas and changes in vegetation more clearly than standard true color imagery.
 
-**Highlights:** 
+**Highlights:**
 
-- Using `xarray` and `rioxarray` tools to explore satellite data and assign its coordinate reference system (CRS). 
-- Exploring false color imagery using infrared bands to see where burn scars are present. 
-- Reprojecting both fire perimeters to match the raster CRS and then overlaying them to the false color image.
+- Using `xarray` and `rioxarray` tools to explore satellite data and assign its coordinate reference system (CRS).
+- Exploring false color imagery using infrared bands to see where burn scars are present.
+- Reprojecting both fire perimeters to match the raster CRS and overlaying them to the false color image.
 - Explore pre-fire land cover classes within the Eaton Fire perimeter
 
 ## Data
 
-For this assignment, landsat 8 satellite data and Perimeter data for the Palisades and Eaton fires are being used.
+For this assignment, Landsat 8 satellite data and Perimeter data for the Palisades and Eaton fires are used.
 
-(1) **landsat 8 satellite imagery:** The landsat 8 satellite data was provided in a Google Drive link for the purpose of this assignment, but was originally sourced from the Microsoft Planetary Computer data catalog. This data uses five different bands, and is focused on the Los Angeles County area for the visualization.
+(1) **Landsat 8 satellite imagery:** The Landsat 8 satellite data was provided in a Google Drive link for this assignment, but was originally sourced from the Microsoft Planetary Computer data catalog. This data uses five different spectral bands, and is focused on the Los Angeles County area for the visualization.
 
-(2) **Fire perimeter data:**The Palisades and Eaton fire perimeter data is sourced from ArcGIS, providing boundary information. These are vector datasets that show the geographic boundaries of each fire.
+(2) **Fire perimeter data:** The Palisades and Eaton fire perimeter data is sourced from ArcGIS, providing boundary information. These are vector datasets that show the geographic boundaries of each fire.
 
-## Eaton and Palisades Fire Scars with False Color Visualization
+**Loading Libraries**
 
-First, the  appropriate Python packages are loaded and the fire perimter shapefiles are read in. 
-The CRS of each dataset is looked at to see how the spatial data is displayed. Checking the CRS is an important step as we want to ensure the same spatial reference system is used so they are accurately overlaid on a map.
+The following Python libraries were used for this analysis.
 
-```python
+```{python}
+#| code-fold: true
 import os 
 import numpy as np 
 import matplotlib.pyplot as plt 
 import geopandas as gpd
 import xarray as xr
-import rioxarray 
+import rioxarray as rioxr
+import matplotlib.patches as mpatches
+import pystac_client
+import planetary_computer
 ```
 
-```python
-# Import the Eaton data 
-eaton_fp = os.path.join('data', 'fire_perimeters',
- 'eaton', 'Eaton_Perimeter_20250121.shp')
+## Eaton and Palisades Fire Perimeters
+
+First, the fire perimeter shapefiles are read into Python. The CRS of each dataset is then examined to understand how the spatial data is referenced. Checking the CRS is an important because the datasets must use the same spatial reference system to ensure that they are accurately aligned when overlaid on a map.
+
+```{python}
+#| code-fold: true
+# Import Eaton fire perimeter data
+eaton_fp = os.path.join('posts', 'data', 'fire_perimeters',
+                        'eaton', 'Eaton_Perimeter_20250121.shp')
 eaton = gpd.read_file(eaton_fp)
 
-# Find the CRS 
+# Import Palisades fire perimeter data
+palisades_fp = os.path.join('posts', 'data', 'fire_perimeters',
+                            'palisades', 'Palisades_Perimieter_20250121.shp')
+palisades = gpd.read_file(palisades_fp)
+
+# Import Landsat satellite data
+landsat_fp = os.path.join('posts', 'data', 'landsat',
+                          'landsat8-2025-02-23-palisades-eaton.nc')
+landsat = xr.open_dataset(landsat_fp)
+landsat
+
+```
+
+```{python}
+#| code-fold: true
+# Find the CRS
 print(f"Eaton CRS:", eaton.crs)
 
-# Seeing if it is projected or geogaphic 
+# Check whether it is geographic or projected
 print('Is Eaton geographic?: ', eaton.crs.is_geographic)
 print('Is Eaton projected?: ', eaton.crs.is_projected)
 
-# Import Palisades data 
-palisades_fp = os.path.join('data', 'fire_perimeters', 
-'palisades', 'Palisades_Perimieter_20250121.shp')
-palisades = gpd.read_file(palisades_fp)
-palisades.head()
+# Find the CRS of Palisades
+print(f"Palisades CRS:", palisades.crs)
 
-# Finding the CRS of the data 
-print(f"Palisades CRS", palisades.crs)
-
-# Seeing if it is projected or geographic 
+# Check whether it is geographic or projected
 print('Is Palisades geographic?: ', palisades.crs.is_geographic)
 print('Is Palisades projected?: ', palisades.crs.is_projected)
 
-#Importing landsat data 
-landsat = xr.open_dataset('data/landsat/landsat8-2025-02-23-palisades-eaton.nc')
-landsat
 ```
 
 ## Fire Perimeter Data Exploration
 
-``` python
-eaton.head()
-```
+The first few rows of each perimeter dataset can help us see the available variable names and their values. Some included variables include year, state, agency, and geomoetry, amongst others. Both fires are in the form of a multipolygon geometry, representing the geographic boundaries of each fire. The CRS for both datasets are matching, with both being EPSG:4269
 
-``` python
-palisades.head()
-```
-
-``` python
+```{python}
+#| code-fold: true
 # Find the CRS 
 print(f"Eaton CRS:", eaton.crs)
 
@@ -110,281 +118,391 @@ print(f"Palisades CRS", palisades.crs)
 
 ## Satellite Imagery Data
 
-Before visualizing the satellite data, the CRS is being looked at using rioxarray.
+Our Landsat data is stored as an xarray datset, containg the spectral bands of red, green, blue, nir08, and swir22. A `spatial_ref` variable is also included here which stores geospatial reference information. These will be used to create true and false color composites. The spatial reference information is stored in the spatial_ref variable, so it is assigned to the dataset using rio.write_crs(). Once updated, the new CRS is EPSG: 32611.
 
-``` python
-landsat = xr.open_dataset('data/landsat8-2025-02-23-palisades-eaton.nc')
-landsat
+```{python}
+#| code-fold: true
+landsat.head()
 ```
 
-``` python
+```{python}
+#| code-fold: true
 print(landsat.rio.crs)
 
 print(landsat.spatial_ref.crs_wkt)
 landsat_crs = landsat.spatial_ref.crs_wkt
 ```
 
-``` python
+```{python}
+#| code-fold: true
 landsat = landsat.rio.write_crs(landsat_crs)
 print(landsat.rio.crs)
 ```
 
 ## True Color Imagery
 
-Red, green, and blue landsat bands are used to create a true color composite, creating a baseline to compare the false color composite with.
+Red, green, and blue Landsat bands are used to create a true color composite. Each band is assigned to a red, green, or blue display channel, which produces an image similar to how the landscape would appear to the human eye, and creates a baseline to compare with the false color composite. Missing values are replaced with zeros in a new dataset so later analysis that needs numerical values can be completed.
 
-``` python
-landsat[['red', 'green', 'blue']].to_dataarray(dim='band').plot.imshow(
-    x = 'x', 
-    y = 'y', 
-    rgb = 'band',
-    robust = 'True')
-```
+In the true color image displayed below, the fire scars are not very noticeable.
 
-``` python
+```{python}
+#| code-fold: true
 # Summing the na values in the landset bands 
 np.isnan(landsat).sum()
 
 # Replace missing values with zero 
 landsat_new = landsat.fillna(0)
 
-landsat_new[['red', 'green', 'blue']].to_dataarray(dim = 'band').plot.imshow(
-    x = 'x', 
-    y = 'y', 
-    rgb = 'band',
-    robust = True)
-```
-
-## False Color Imagery
-
-To highlight the areas that have been affected by the fire, a fake color composite using shortwaver infrared 2,near infrared, and red spectral b ands are used. This combiantion of bands is beneficial for this analysis as it can make the burn scars and changes in vegetation/surroundings areas more distinguishable.
-
-``` python
-landsat[['swir22', 'nir08', 'red']].to_dataarray(dim = 'band').plot.imshow(
-    x = 'x', 
-    y = 'y',
-    rgb = 'band', 
-    robust = True)
-```
-
-## Mapping False Color Imagery with Fire Boundaries
-
-The next step is to overlay the Eaton and Palisades fireperimeter boundaries onto the satellite imagery. Each dataset is reprojected to match the CRS of the landsat raster, which helps to make sure that hte fire perimeters are accurately aligned with the satellite imagery. Different colors are used to distinguish the boundaries of each fire.
-
-``` python
-# Reproject perimiters, match CRS 
-eaton = eaton.to_crs(landsat.rio.crs)
-palisades = palisades.to_crs(landsat.rio.crs)
-
-# match with assert 
-assert landsat.rio.crs == eaton.crs
-assert landsat.rio.crs == palisades.crs
+# Checking if values were replaced
+np.isnan(landsat_new).sum()
 ```
 
 ```{python}
-import os 
-import numpy as np 
-import matplotlib.pyplot as plt 
-import geopandas as gpd
-import xarray as xr
-import rioxarray as rioxr
+#| code-fold: true
 
-# Import the Eaton data 
-eaton_fp = os.path.join('data', 'fire_perimeters', 'eaton', 'Eaton_Perimeter_20250121.shp')
-eaton = gpd.read_file(eaton_fp)
+fig, ax = plt.subplots(figsize = (10,5))
 
-# Import Palisades data 
-palisades_fp = os.path.join('data', 'fire_perimeters', 'palisades', 'Palisades_Perimieter_20250121.shp')
-palisades = gpd.read_file(palisades_fp)
-
-# Importing landsat data 
-landsat = xr.open_dataset('data/landsat/landsat8-2025-02-23-palisades-eaton.nc')
-
-landsat_crs = landsat.spatial_ref.crs_wkt
-
-landsat = landsat.rio.write_crs(landsat_crs)
-
-# True color imagery
 landsat[['red', 'green', 'blue']].to_dataarray(dim='band').plot.imshow(
-    x = 'x', 
-    y = 'y', 
-    rgb = 'band',
-    robust = True)
+    rgb='band',
+    robust=True
+)
 
-# Summing the na values in the landsat bands 
-np.isnan(landsat).sum()
-
-# Replace missing values with zero 
-landsat_new = landsat.fillna(0)
-
-landsat_new[['red', 'green', 'blue']].to_dataarray(dim = 'band').plot.imshow(
-    x = 'x', 
-    y = 'y', 
-    rgb = 'band',
-    robust = True)
-
+plt.title("True Color Image of the Eaton and Palisades Fire Scars")
 plt.show()
+
+```
+
+## False Color Imagery and Fire Boundaries
+
+To highlight the areas affected by the fire, a false color composite using the shortwave infrared (SWIR2), near-infrared (NIR), and red spectral bands are used. This band combination makes burn scars and changes in surrounding vegetation easier to distinguish.
+
+The Eaton and Palisades fire perimeter boundaries are then overlaid on the satellite imagery to show the extent of each fire. Both perimeter datasets are reprojected to match the Landsat raster's CRS, ensuring that the boundaries align accurately with the imagery. Different colors are used to distinguish between the two fires.
+
+```{python}
+#| code-fold: true
+landsat[['swir22', 'nir08', 'red']].to_dataarray(dim = 'band').plot.imshow(
+    rgb = 'band', 
+    robust = True)
 
 # Reproject perimeters, match CRS 
 eaton = eaton.to_crs(landsat.rio.crs)
 palisades = palisades.to_crs(landsat.rio.crs)
 
-# Match with assert 
+# Check that there is the same CRS 
 assert landsat.rio.crs == eaton.crs
 assert landsat.rio.crs == palisades.crs
+```
 
-# Plot
-fig, ax = plt.subplots()
+This map displays the Landsat false color composite with the geographic boundaries of the Eaton and Palisades fires. We can see how the shortwave infrared, near infrared, and red bands help make the burn scars easier to identify. Burned areas reflect the shortwave infrared wavelengths which correspond to the red channel, while the healthy vegetation reflects near infrared wavelengths which correspond to the green channel.
 
-# False imagery code 
-landsat_new[['swir22', 'nir08', 'red']].to_dataarray(dim='band').plot.imshow(
-    x = 'x',
-    y = 'y',
-    rgb = 'band', 
-    ax = ax,
-    robust = True)
+```{python}
+#| code-fold: True
 
-# Perimeters for eaton and palisades 
-palisades.boundary.plot(ax=ax, color='blue', linewidth=1.5)
-eaton.boundary.plot(ax=ax, color='magenta', linewidth=1.5)
+fig, ax = plt.subplots(figsize=(10, 5))
+
+# False color imagery
+landsat[['swir22', 'nir08', 'red']].to_dataarray(dim='band').plot.imshow(
+    rgb='band', robust=True, ax=ax
+)
+
+# Fire boundaries
+palisades.boundary.plot(ax=ax, color='blue', linewidth=1.5, label='Palisades Fire')
+eaton.boundary.plot(ax=ax, color='magenta', linewidth=1.5, label='Eaton Fire')
 
 ax.set_title("False Color Imagery of the Eaton and Palisades Fire Scars")
-
-# Remove axes ticks
-ax.set_xticks([])  
-ax.set_yticks([])  
-
-# Remove axes labels
-ax.set_xlabel('')  
-ax.set_ylabel('')  
+ax.legend()
+ax.set_axis_off()
 
 plt.show()
 ```
 
+## Land Cover Statistics
 
-## Interpretation
+Our lesson from week 8 this quarter uses datasets form the Microsoft Planetary Computer, and shapefile data for the Eaton and Palisades fires. By combining these together, we will be able to identify the different land cover types within each boundary.
 
-This map displays the landsat false color composite with the geogrpahic boundaries of the eaton and palisades fires. Overlaying the perimeters makes it easier to identify each fire.
+## Highlights:
 
-## Part 2 - Land Cover Statistics
+- Pre-fire data analysis
+- Clipping rasters to the Eaton and Palisades fire perimeters
+- Calcualating land cover statistics for the Eaton and Palisades fires
 
-Our lesson from week 8 this quarter uses datasets from the Microsoft Planetary COmputer as well as from the Eaton and Palisades fires, where we are using the shapefiles. Combining these data types together allows us to see the amount of land cover type within each boundary.
+## Data
 
-The first step is to load in the packages and data:
+(1) **Fire Perimeter Data:** The Palisades and Eaton fire perimeter data is sourced from ArcGIS, providing boundary information. These are vector datasets that show the geographic boundaries of each fire.
 
-```python
+(2) **California State Boundary Shapefile:** This shapefile was retrieved from the US Census Bureau’s 2016 TIGER/Line shapefiles.An outline of the state of California is used for this assignment.
+
+(3) **Land cover csv:** CSV file providing information about each land use class, including the name, code, and color.
+
+(4) **Land Cover Data**: This data is retrieved from the Microsoft Planetary Computer STAC catalog, where we will be using animal land use land cover maps.
+
+```{python}
+#| code-fold: true
+import os
+import numpy as np
 import pandas as pd
-import matplotlib.patches as mpatches
-import pystac_client
-import planetary_computer
+import matplotlib.pyplot as plt
+import geopandas as gpd
+import rioxarray as rioxr
+from shapely import box 
 
-fp_labels = os.path.join('data', 'io-lulc-9-class-labels.csv')
-labels = pd.read_csv(fp_labels)
+import pystac_client 
+import planetary_computer 
+from IPython.display import Image 
+import matplotlib.patches as mpatches
+
+data_dir = os.path.join(os.path.expanduser("~/katefrankland.github.io"), "posts", "data")
+print(data_dir)
 ```
 
-```python
+```{python}
+#| code-fold: true
+# Land cover class codes
+fp_labels = os.path.join(data_dir, 'io-lulc-9-class-labels.csv')
+labels = pd.read_csv(fp_labels)
+
+# CA state boundary
+fp_ca = os.path.join(data_dir, 'ca_state_boundary.shp')
+ca = gpd.read_file(fp_ca)
+
+# Load the Eaton Fire perimeter
+eaton = gpd.read_file(
+    os.path.join(data_dir, 'fire_perimeters', 'eaton', 'Eaton_Perimeter_20250121.shp')
+)
+
+# Look at both datasets
+print("California CRS:", ca.crs)
+print("Eaton Fire CRS:", eaton.crs)
+```
+
+## Searching the Microsoft Planetary Computer Catalog
+
+We are using the Microsoft Planetary Computer STAC catalog to access remotely sensed environmental datasets. We will be creating a bounding box using the extent of the Eaton Fire and making sure the coordinates transformed to be in EPSG:4326.
+
+```{python}
+#| code-fold: true
+
+# Creating bounding box, use EPSG:4326
 eaton_bbox = list(eaton.to_crs('epsg:4326')
-                       .total_bounds
-                       )
+                       .total_bounds)
 eaton_bbox
 
+# Access Microsoft Planetary Computer 
 catalog = pystac_client.Client.open(
     "https://planetarycomputer.microsoft.com/api/stac/v1",
-    modifier=planetary_computer.sign_inplace,
+    modifier=planetary_computer.sign_inplace
 )
-search = catalog.search(collections=['io-lulc-annual-v02'],
-                        bbox=eaton_bbox,
-                        datetime='2023')
 
+# Search the catalog
+search = catalog.search(
+    collections=['io-lulc-annual-v02'],
+    bbox=eaton_bbox,
+    datetime='2023'
+)
+
+# Select the 2023 map
 items = search.item_collection()
-print(f"Returned {len(items)} Items")
-items
+item = items[0]
+
+# Display the image
+from IPython.display import Image, display
+
+display(Image(url=item.assets['rendered_preview'].href))
+
 ```
 
-- Here, the Eaton CRS is converted to EPSG:4326 and the year is selected to be 2023.
+## Land Cover Raster Analysis
 
-```python
+Using rioxarray to access the data and inspect it's dimensions, CRS, and data type.
+
+```{python}
+#| code-fold: true
+
+# Access the raster data 
 lulc = rioxr.open_rasterio(item.assets['data'].href).squeeze('band', drop=True)
 lulc
 
-eaton_reprojected = eaton.to_crs(lulc.rio.crs)
-assert eaton_reprojected.crs == lulc.rio.crs
-
-lulc_clip = lulc.rio.clip_box(*eaton_reprojected.total_bounds).rio.clip(eaton_reprojected.geometry)
+print(lulc.dims)
+print("CRS:", lulc.rio.crs)
+print("Data type:", lulc.dtype)
 ```
 
-## Mapping the land cover classes 
 ```{python}
-import pandas as pd
-import matplotlib.patches as mpatches
-import pystac_client
-import planetary_computer
+fp_ca = os.path.join(data_dir, 'ca_state_boundary.shp')
+ca = gpd.read_file(fp_ca)
+print("California CRS:", ca.crs)
+```
 
-fp_labels = os.path.join('data', 'io-lulc-9-class-labels.csv')
-labels = pd.read_csv(fp_labels)
+```{python}
+#| code-fold: true
+# Plot California and Eaton perimeter 
+fig, ax = plt.subplots(figsize=(10, 5))
 
-# Load the Eaton Fire perimeter
-eaton = gpd.read_file("data/fire_perimeters/eaton/Eaton_Perimeter_20250121.shp")
+ca.plot(ax=ax, color='white', edgecolor='black')
 
-eaton_bbox = list(eaton.to_crs('epsg:4326').total_bounds)
-eaton_bbox
+#lulc_bbox.to_crs(ca.crs).plot(
+ #   ax=ax, alpha=0.3, color='blue')
 
-catalog = pystac_client.Client.open(
-    "https://planetarycomputer.microsoft.com/api/stac/v1",
-    modifier=planetary_computer.sign_inplace,
-)
+eaton.to_crs(ca.crs).plot(
+    ax=ax, color='red')
 
-search = catalog.search(collections=['io-lulc-annual-v02'],
-                        bbox=eaton_bbox,
-                        datetime='2023')
-
-items = search.item_collection()
-
-print(f"Returned {len(items)} Items")
-
-item = items[0]
-
-lulc = rioxr.open_rasterio(item.assets['data'].href).squeeze('band', drop=True)
-
-eaton_reprojected = eaton.to_crs(lulc.rio.crs)
-assert eaton_reprojected.crs == lulc.rio.crs
-
-# Clip land cover raster to Eaton Fire perimeter in 2 steps
-lulc_clip = lulc.rio.clip_box(*eaton_reprojected.total_bounds).rio.clip(eaton_reprojected.geometry)
-
-# Classes present in the clipped raster
-present = labels[labels['code'].isin(np.unique(lulc_clip)) & (labels['code'] != 0)]
-
-# One legend entry per class
-legend_entries = []
-for color, name in zip(present['color'], present['class_label']):
-    legend_entries.append(mpatches.Patch(color=color, label=name))
-
-# Map of land cover in the Eaton perimeter
-fig, ax = plt.subplots(figsize=(8, 5))
-lulc_clip.plot(ax=ax,
-               levels=list(labels['code']) + [12],
-               colors=list(labels['color']),
-               add_colorbar=False)
-ax.legend(handles=legend_entries, loc='upper left', bbox_to_anchor=(1, 1))
-ax.set_title('Pre-fire land cover within the Eaton Fire perimeter')
+ax.set_title('Land Cover Raster Extent')
 ax.axis('off')
+
 plt.show()
 ```
 
+## Raster Clipping
 
-- The map displayed here shows the different land cover categories in the Eaton fire perimter. Different colors represent different land cover classes, making them more distinguishable.
+We want to clip the raster to the Eaton Fire Perimeter. We need to check the CRS of each before plotting and then use `.rio.clip()` to mask the raster.
+
+```{python}
+#| code-fold: true
+
+# Reproject fire perimeter to match raster CRS
+eaton_match = eaton.to_crs(lulc.rio.crs)
+
+# Verify matching coordinate reference systems
+assert eaton_match.crs == lulc.rio.crs
+
+# Clip raster to Eaton Fire perimeter
+lulc_small = lulc.rio.clip_box(*eaton_match.total_bounds)
+lulc_clip = lulc_small.rio.clip(
+    eaton_match.geometry,
+    eaton_match.crs,
+    drop=True)
+
+# Plot clipped raster
+fig, ax = plt.subplots(figsize=(7, 5))
+
+lulc_clip.plot(ax=ax)
+
+ax.set_title('Land Cover Within the Eaton Fire Perimeter')
+ax.axis('off')
+
+plt.tight_layout()
+plt.show()
+```
+
+## Land Cover Statistics
+
+To calculate the land cover statistics, we need to calculate how many pixels are in each land cover, and merge them. The No data class is removed, and the area and percentage of each land cover class was calculated.
+
+```{python}
+#| code-fold: true
+
+# Count pixels
+codes, counts = np.unique(lulc_clip.values, return_counts=True)
+
+# Create a DataFrame for pixel counts
+pix_counts = pd.DataFrame({
+   'code': codes,
+   'count': counts
+})
+
+# Merge pixel counts
+classes = pd.merge(pix_counts, labels, on='code')
+
+# Remove No Data class
+classes = classes[classes['code'] != 0].copy()
+
+# Calculate total pixels
+total_pixels = classes['count'].sum()
+
+# Calculate area in square kilometers
+classes['area_km2'] = classes['count'] * 100 / 1000**2
+
+# Calculate percentage of each land cover class
+classes['percentage'] = (
+   classes['count'] / total_pixels * 100
+)
+
+# Sort from largest to smallest
+classes = classes.sort_values('percentage', ascending=False)
+classes
+```
+
+A bar chart can be used for visualization, displaying distributions of land cover classes for the Eaton Fire Perimeter.
+
+```{python}
+#| code-fold: true
+# Select land cover classes covering more than 1%
+eaton_plot = classes[
+    classes['percentage'] > 1
+].sort_values('percentage')
+
+# Create bar chart
+ax = eaton_plot.plot(
+    kind='barh',
+    x='class_label',
+    y='percentage',
+    color=eaton_plot['color'],
+    legend=False
+)
+
+ax.set_xlabel('Percentage of Fire Perimeter (%)')
+ax.set_ylabel('')
+ax.set_title('Land Cover Within the Eaton Fire Perimeter (2023)')
+
+plt.show()
+```
+
+## Mapping land cover for the Eaton Fire
+
+This final map visualizes the distribution of land cover classes in the Eaton Fire Perimeter, with each class assigned a color.
+
+```{python}
+#| code-fold: true
+# Identify land cover classes present in raster
+present = labels[
+    labels['code'].isin(np.unique(lulc_clip)) &
+    (labels['code'] != 0)
+]
+
+# Create legend entries
+legend_entries = [
+    mpatches.Patch(color=color, label=name)
+    for color, name in zip(
+        present['color'],
+        present['class_label']
+    )
+]
+
+# Plot land cover map
+fig, ax = plt.subplots(figsize=(8, 5))
+
+lulc_clip.plot(
+    ax=ax,
+    levels=list(labels['code']) + [12],
+    colors=list(labels['color']),
+    add_colorbar=False
+)
+
+ax.legend(
+    handles=legend_entries,
+    loc='upper left',
+    bbox_to_anchor=(1, 1))
+
+ax.set_title('Pre-Fire land cover withing the Eaton Fire Perimeter')
+ax.axis('off')
+
+plt.show()
+```
+
+## Project Repo:
+
+[View the project repository](https://github.com/katefrankland/Eaton-and-Palisades-fire-scars---task-1-and-task-2-)
 
 ## References
 
-- CAL FIRE (2025). Palisades and Eaton Dissolved Fire Perimeters. ArcGIS Hub. https://hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about↩︎
+CAL FIRE. (2025). Palisades and Eaton dissolved fire perimeters \[Data set\]. ArcGIS Hub. https://hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about
 
-- Planetary Computer. (1982 – Present). Landsat Collection 2 (Level-2). Microsoft. 10.5066/P9OGBGM6↩︎
+Impact Observatory, Microsoft, & Esri. (2023). 10m annual land use land cover (9-class) V2 \[Data set\]. Microsoft Planetary Computer. https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02
 
-- CAL FIRE (2025). Palisades and Eaton Dissolved Fire Perimeters. ArcGIS Hub. https://hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about↩︎
+Los Angeles County. (n.d.). Eaton and Palisades fires anniversary fact sheet. https://file.lacounty.gov/SDSInter/lac/1199046_Eaton_Palisades_Fires_Anniversary_Fact_Sheet.pdf
 
-- U.S. Census Bureau (2016). TIGER/Line Shapefiles: States (2016). U.S. Census Bureau. https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2016.html↩︎
+Microsoft Planetary Computer. (n.d.). Landsat Collection 2 Level-2 \[Data set\]. U.S. Geological Survey. https://doi.org/10.5066/P9OGBGM6
 
-- Impact Observatory, Microsoft, and Esri (2023). 10m Annual Land Use Land Cover (9-class) V2. Microsoft Planetary Computer. https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02↩︎
+Taylor, A. (2025, January 8). Photos: The Palisades Fire scorches parts of Los Angeles. The Atlantic. https://www.theatlantic.com/photo/2025/01/photos-palisades-fire-los-angeles-california/681241/
 
-- Taylor, A. (2025, January 8). *Photos: The Palisades Fire Scorches Parts of Los Angeles*. The Atlantic. https://www.theatlantic.com/photo/2025/01/photos-palisades-fire-los-angeles-california/681241/
+U.S. Census Bureau. (2016). TIGER/Line shapefiles: States \[Data set\]. https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2016.html

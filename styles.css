@@ -1,6 +1,5 @@
-
 /* =========================
-   GENERAL WEBSITE STYLING
+   THEME VARIABLES
    ========================= */
 
 :root {
@@ -10,32 +9,75 @@
   --berry: #593747;
   --berry-light: #725866;
   --pink-accent: #b85c83;
-}
-
-body {
-  background-color: var(--pink-bg);
-  font-family: "URWGothic", "Century Gothic", sans-serif;
-  color: var(--berry);
-  line-height: 1.65;
+  --pink-accent-dark: #85405e;
+  --font-main: "URWGothic", "Century Gothic", sans-serif;
 }
 
 /* =========================
-   HEADINGS
+   BASE STYLES (CENTERED)
    ========================= */
 
+body,
+#quarto-content {
+  background-color: var(--pink-bg) !important;
+  color: var(--berry) !important;
+  font-family: var(--font-main);
+  line-height: 1.65;
+  text-align: center;
+}
+
+main {
+  background-color: transparent;
+}
+
 h1, h2, h3, h4 {
-  color: var(--berry);
-  font-family: "URWGothic", "Century Gothic", sans-serif;
+  color: var(--berry) !important;
+  font-family: var(--font-main);
   line-height: 1.3;
+  text-align: center;
 }
 
-h1 {
-  margin-bottom: 1.5rem;
+h1 { margin-bottom: 1.5rem; }
+h2 { margin-top: 2rem; margin-bottom: 1rem; }
+
+p, ul, ol, li, blockquote, figcaption,
+.quarto-title-block,
+.quarto-title,
+.quarto-about-jolla,
+figure,
+.quarto-figure {
+  text-align: center;
 }
 
-h2 {
-  margin-top: 2rem;
-  margin-bottom: 1rem;
+ul, ol {
+  list-style-position: inside;
+}
+
+a {
+  color: var(--pink-accent);
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--pink-accent-dark);
+}
+
+/* =========================
+   NAVBAR
+   ========================= */
+
+.navbar {
+  background-color: var(--pink-light) !important;
+  border-bottom: 1px solid var(--pink-border);
+}
+
+.navbar,
+.navbar a {
+  color: var(--berry) !important;
+}
+
+.navbar a:hover {
+  color: var(--pink-accent) !important;
 }
 
 /* =========================
@@ -44,17 +86,17 @@ h2 {
 
 .project-card {
   box-sizing: border-box;
-  border: 1px solid var(--pink-border);
-  border-radius: 16px;
-  padding: 20px;
-  margin: 12px;
-  width: 280px;
-  background: #fff;
-  box-shadow: 0 4px 12px rgba(89, 55, 71, 0.07);
-  transition: all 0.3s ease;
   display: inline-block;
   vertical-align: top;
-  text-align: left;
+  width: 280px;
+  margin: 12px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--pink-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(89, 55, 71, 0.07);
+  text-align: center;
+  transition: all 0.3s ease;
 }
 
 .project-card:hover {
@@ -73,7 +115,6 @@ h2 {
 .project-card h3 {
   font-size: 1.2rem;
   margin: 10px 0;
-  color: var(--berry);
 }
 
 .project-card p {
@@ -82,57 +123,80 @@ h2 {
 }
 
 .project-card a {
+  display: block;
   text-decoration: none;
   color: inherit;
-  display: block;
+}
+
+.card {
+  border-color: var(--pink-border);
+  border-radius: 16px;
 }
 
 /* =========================
-   BLOG LISTING
+   BLOG LISTING (CENTERED)
    ========================= */
 
 #quarto-listing,
 #quarto-listing * {
-  font-family: "URWGothic", "Century Gothic", sans-serif;
+  font-family: var(--font-main);
 }
 
 #quarto-listing .quarto-post {
-  text-align: left;
-  border-bottom: 1px solid var(--pink-border);
   padding: 20px 0;
+  border-bottom: 1px solid var(--pink-border);
+  text-align: center;
 }
 
 #quarto-listing .listing-title {
   color: var(--berry);
   font-size: 1.25rem;
   font-weight: 600;
-  text-align: left;
+  text-align: center;
 }
 
 #quarto-listing .listing-description {
   color: var(--berry-light);
-  text-align: left;
   line-height: 1.6;
+  text-align: center;
 }
 
 #quarto-listing .listing-date,
 #quarto-listing .listing-categories {
   color: var(--pink-accent);
   font-size: 0.85rem;
-  text-align: left;
+  text-align: center;
 }
 
 /* =========================
-   LINKS
+   INDIVIDUAL BLOG POSTS (LEFT-ALIGNED)
    ========================= */
 
-a {
-  color: var(--pink-accent);
-  transition: color 0.2s ease;
+body.blog-post,
+.blog-post #quarto-content,
+.blog-post h1, .blog-post h2, .blog-post h3, .blog-post h4,
+.blog-post p, .blog-post ul, .blog-post ol, .blog-post li,
+.blog-post blockquote, .blog-post figcaption,
+.blog-post figure, .blog-post .quarto-figure,
+.blog-post .quarto-title-block, .blog-post .quarto-title,
+.blog-post #quarto-document-content {
+  text-align: left;
 }
 
-a:hover {
-  color: #85405e;
+.blog-post ul,
+.blog-post ol {
+  list-style-position: outside;
+}
+
+.blog-post #quarto-document-content,
+.blog-post .quarto-title-block {
+  max-width: 850px;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.blog-post .cell-output-display {
+  overflow-x: auto;
 }
 
 /* =========================
@@ -148,80 +212,4 @@ a:hover {
   .project-card img {
     height: 200px;
   }
-}
-
-
-
-/* =========================
-   FORCE CUSTOM THEME COLORS
-   ========================= */
-
-body,
-#quarto-content {
-  background-color: var(--pink-bg) !important;
-  color: var(--berry) !important;
-}
-
-.navbar {
-  background-color: var(--pink-light) !important;
-  border-bottom: 1px solid var(--pink-border);
-}
-
-.navbar,
-.navbar a {
-  color: var(--berry) !important;
-}
-
-.navbar a:hover {
-  color: var(--pink-accent) !important;
-}
-
-main {
-  background-color: transparent;
-}
-
-.card {
-  border-color: var(--pink-border);
-  border-radius: 16px;
-}
-
-h1, h2, h3, h4 {
-  color: var(--berry) !important;
-}
-
-/* =========================
-   LEFT-ALIGN WEBSITE CONTENT
-   ========================= */
-
-body {
-  text-align: left;
-}
-
-main,
-main.content,
-#quarto-content,
-.quarto-title-block,
-.quarto-title,
-.quarto-about-jolla {
-  text-align: left;
-}
-
-h1, h2, h3, h4,
-p,
-ul, ol, li,
-figcaption,
-blockquote {
-  text-align: left;
-}
-
-/* Blog post content */
-.quarto-post,
-#quarto-document-content {
-  text-align: left;
-}
-
-/* Images and figures */
-figure,
-.quarto-figure {
-  text-align: left;
 }

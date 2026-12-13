@@ -1,5 +1,4 @@
 ---
-title: "Kate Frankland"
 toc: false
 
 about:
