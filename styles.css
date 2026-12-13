@@ -1,0 +1,215 @@
+/* =========================
+   THEME VARIABLES
+   ========================= */
+
+:root {
+  --pink-bg: #fff0f5;
+  --pink-light: #ffe6f0;
+  --pink-border: #f0c6d8;
+  --berry: #593747;
+  --berry-light: #725866;
+  --pink-accent: #b85c83;
+  --pink-accent-dark: #85405e;
+  --font-main: "URWGothic", "Century Gothic", sans-serif;
+}
+
+/* =========================
+   BASE STYLES (CENTERED)
+   ========================= */
+
+body,
+#quarto-content {
+  background-color: var(--pink-bg) !important;
+  color: var(--berry) !important;
+  font-family: var(--font-main);
+  line-height: 1.65;
+  text-align: center;
+}
+
+main {
+  background-color: transparent;
+}
+
+h1, h2, h3, h4 {
+  color: var(--berry) !important;
+  font-family: var(--font-main);
+  line-height: 1.3;
+  text-align: center;
+}
+
+h1 { margin-bottom: 1.5rem; }
+h2 { margin-top: 2rem; margin-bottom: 1rem; }
+
+p, ul, ol, li, blockquote, figcaption,
+.quarto-title-block,
+.quarto-title,
+.quarto-about-jolla,
+figure,
+.quarto-figure {
+  text-align: center;
+}
+
+ul, ol {
+  list-style-position: inside;
+}
+
+a {
+  color: var(--pink-accent);
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--pink-accent-dark);
+}
+
+/* =========================
+   NAVBAR
+   ========================= */
+
+.navbar {
+  background-color: var(--pink-light) !important;
+  border-bottom: 1px solid var(--pink-border);
+}
+
+.navbar,
+.navbar a {
+  color: var(--berry) !important;
+}
+
+.navbar a:hover {
+  color: var(--pink-accent) !important;
+}
+
+/* =========================
+   PROJECT CARDS
+   ========================= */
+
+.project-card {
+  box-sizing: border-box;
+  display: inline-block;
+  vertical-align: top;
+  width: 280px;
+  margin: 12px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--pink-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(89, 55, 71, 0.07);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(89, 55, 71, 0.13);
+}
+
+.project-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.project-card h3 {
+  font-size: 1.2rem;
+  margin: 10px 0;
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  color: var(--berry-light);
+}
+
+.project-card a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card {
+  border-color: var(--pink-border);
+  border-radius: 16px;
+}
+
+/* =========================
+   BLOG LISTING (CENTERED)
+   ========================= */
+
+#quarto-listing,
+#quarto-listing * {
+  font-family: var(--font-main);
+}
+
+#quarto-listing .quarto-post {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--pink-border);
+  text-align: center;
+}
+
+#quarto-listing .listing-title {
+  color: var(--berry);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+#quarto-listing .listing-description {
+  color: var(--berry-light);
+  line-height: 1.6;
+  text-align: center;
+}
+
+#quarto-listing .listing-date,
+#quarto-listing .listing-categories {
+  color: var(--pink-accent);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* =========================
+   INDIVIDUAL BLOG POSTS (LEFT-ALIGNED)
+   ========================= */
+
+body.blog-post,
+.blog-post #quarto-content,
+.blog-post h1, .blog-post h2, .blog-post h3, .blog-post h4,
+.blog-post p, .blog-post ul, .blog-post ol, .blog-post li,
+.blog-post blockquote, .blog-post figcaption,
+.blog-post figure, .blog-post .quarto-figure,
+.blog-post .quarto-title-block, .blog-post .quarto-title,
+.blog-post #quarto-document-content {
+  text-align: left;
+}
+
+.blog-post ul,
+.blog-post ol {
+  list-style-position: outside;
+}
+
+.blog-post #quarto-document-content,
+.blog-post .quarto-title-block {
+  max-width: 850px;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.blog-post .cell-output-display {
+  overflow-x: auto;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
+
+@media (max-width: 768px) {
+  .project-card {
+    width: calc(100% - 24px);
+    margin: 12px;
+  }
+
+  .project-card img {
+    height: 200px;
+  }
+}
